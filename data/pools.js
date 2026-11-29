@@ -1,4 +1,4 @@
-// 年度電影 PK 賽・片單資料檔（換片單只改這個檔，不用改 index.html）
+// 2026 影視 PK・片單資料檔（換片單只改這個檔，不用改 index.html）
 // 格式說明與換片單步驟：prototype/DESIGN.md 第三節。改完請跑：python3 prototype/tools/check_pools.py
 // poster 可留空；有值時頁面會組成 https://image.tmdb.org/t/p/w185 + poster。
 // poster_for 是「這張海報當初綁定的片名」。換片單改了 title 卻忘了換 poster 時，
@@ -7,7 +7,7 @@
 window.PK_DATA = {
  "schema_version": 1,
  "brand": "影視追劇研究所",
- "event_name": "2026 年度電影 PK 賽",
+ "event_name": "2026 影視 PK",
  "is_draft": true,
  "draft_notice": "這是原型，片單為暫定",
  "lineup_version": "draft-2026-11-27",
@@ -36,10 +36,25 @@ window.PK_DATA = {
    "used_for": "12 月外卡的上映日"
   }
  },
+ "categories": [
+  {
+   "id": "film",
+   "display_name": "電影版",
+   "tagline": "2026 年在台灣戲院上映",
+   "status": "ready"
+  },
+  {
+   "id": "series",
+   "display_name": "影集版",
+   "tagline": "片單核實中",
+   "status": "soon"
+  }
+ ],
  "pools": [
   {
    "id": "boxoffice-32",
-   "display_name": "爆米花封神榜",
+   "category": "film",
+   "display_name": "今年最賣座的電影",
    "name_candidates": [
     "爆米花封神榜",
     "年度排隊王",
@@ -49,7 +64,7 @@ window.PK_DATA = {
    "visible": true,
    "status": "draft",
    "status_note": "",
-   "tagline": "今年最多人進戲院看的片，全部丟進來打",
+   "tagline": "最多人進戲院看的，全部丟進來打",
    "description": "暫定片單：依官方累計票數排序的 28 部，加上 12 月新片外卡 4 部。",
    "seed_basis": "tickets_desc",
    "seed_basis_text": "1–11 月的片依官方累計票數由高到低排種子；12 月外卡沒有官方票數，一律排最後幾個種子。",
@@ -61,6 +76,7 @@ window.PK_DATA = {
     {
      "seed": 1,
      "seed_label": "1",
+     "film_id": "fd2b3f5dc14",
      "poster": "/2ECnnHWCdDOOWVxepZ4KVyZeFso.jpg",
      "poster_for": "蜘蛛人：重生日",
      "title": "蜘蛛人：重生日",
@@ -75,6 +91,7 @@ window.PK_DATA = {
     {
      "seed": 2,
      "seed_label": "2",
+     "film_id": "f4c8bd702dc",
      "poster": "/d7MiRRamaAe58DacYEo2ZgziBBv.jpg",
      "poster_for": "奧德賽",
      "title": "奧德賽",
@@ -89,6 +106,7 @@ window.PK_DATA = {
     {
      "seed": 3,
      "seed_label": "3",
+     "film_id": "f6854a3b34d",
      "poster": "/k27kmEQvkMHvx9R4hIPXg2opOOi.jpg",
      "poster_for": "狸想世界",
      "title": "狸想世界",
@@ -103,6 +121,7 @@ window.PK_DATA = {
     {
      "seed": 4,
      "seed_label": "4",
+     "film_id": "fe8e05c91f7",
      "poster": "/8IfNwMFlqggaZ5dcJo8t4QIaSPX.jpg",
      "poster_for": "玩具總動員5",
      "title": "玩具總動員5",
@@ -117,6 +136,7 @@ window.PK_DATA = {
     {
      "seed": 5,
      "seed_label": "5",
+     "film_id": "f5a7f86bce3",
      "poster": "/yAI5H1T6qzFPHml5PFC7rthjRU3.jpg",
      "poster_for": "超級瑪利歐銀河電影版",
      "title": "超級瑪利歐銀河電影版",
@@ -131,6 +151,7 @@ window.PK_DATA = {
     {
      "seed": 6,
      "seed_label": "6",
+     "film_id": "f3780ceb24a",
      "poster": "/pep61TOT2GJjT0ck2JbtMwIZNyJ.jpg",
      "poster_for": "穿著Prada的惡魔2",
      "title": "穿著Prada的惡魔2",
@@ -145,6 +166,7 @@ window.PK_DATA = {
     {
      "seed": 7,
      "seed_label": "7",
+     "film_id": "ff1d3eb149e",
      "poster": "/9XHBlpDp9c60uNlhMyjMOymsCAn.jpg",
      "poster_for": "屍速禁區",
      "title": "屍速禁區",
@@ -159,6 +181,7 @@ window.PK_DATA = {
     {
      "seed": 8,
      "seed_label": "8",
+     "film_id": "f3172eb465f",
      "poster": "/vsre1rnZ9mA8Tb4Lejp1UbZ6ca9.jpg",
      "poster_for": "名偵探柯南 高速公路的墮天使",
      "title": "名偵探柯南 高速公路的墮天使",
@@ -173,6 +196,7 @@ window.PK_DATA = {
     {
      "seed": 9,
      "seed_label": "9",
+     "film_id": "fe05d9ca9d0",
      "poster": "/AuScmbIwpqa12bwhorWEdo9LZX.jpg",
      "poster_for": "劇場版 吉伊卡哇 人魚島的秘密",
      "title": "劇場版 吉伊卡哇 人魚島的秘密",
@@ -187,6 +211,7 @@ window.PK_DATA = {
     {
      "seed": 10,
      "seed_label": "10",
+     "film_id": "ff4be564593",
      "poster": "/jrubxFgThfkIU3lRjYFLGobYa8z.jpg",
      "poster_for": "極限返航",
      "title": "極限返航",
@@ -201,6 +226,7 @@ window.PK_DATA = {
     {
      "seed": 11,
      "seed_label": "11",
+     "film_id": "fae0954547e",
      "poster": "/lVXZnG5oCJNsQlThZUgUg7EJPHU.jpg",
      "poster_for": "惡靈古堡：爆發夜",
      "title": "惡靈古堡：爆發夜",
@@ -215,6 +241,7 @@ window.PK_DATA = {
     {
      "seed": 12,
      "seed_label": "12",
+     "film_id": "f55dfeb4560",
      "poster": "/vO2eh43E1fXUKXr17KI5jFKJt8A.jpg",
      "poster_for": "愛你致死不渝",
      "title": "愛你致死不渝",
@@ -229,6 +256,7 @@ window.PK_DATA = {
     {
      "seed": 13,
      "seed_label": "13",
+     "film_id": "f05ea2591c3",
      "poster": "/nib2TDZ1AX6tlkWTCCwMX0ncdsw.jpg",
      "poster_for": "小小兵&大怪獸",
      "title": "小小兵&大怪獸",
@@ -243,6 +271,7 @@ window.PK_DATA = {
     {
      "seed": 14,
      "seed_label": "14",
+     "film_id": "f5ea357d209",
      "poster": "/gcI0YAg7qXr61H2LSj9rFtPzVXF.jpg",
      "poster_for": "冠軍之路",
      "title": "冠軍之路",
@@ -257,6 +286,7 @@ window.PK_DATA = {
     {
      "seed": 15,
      "seed_label": "15",
+     "film_id": "f5fafd87a80",
      "poster": "/rNDmBoFFYSwF62sWthIo3Bum1uj.jpg",
      "poster_for": "麥可傑克森",
      "title": "麥可傑克森",
@@ -271,6 +301,7 @@ window.PK_DATA = {
     {
      "seed": 16,
      "seed_label": "16",
+     "film_id": "f0d119955a1",
      "poster": "/p9QLCtwefV6vw3QjtLl9bHrNDF2.jpg",
      "poster_for": "網紅老爸",
      "title": "網紅老爸",
@@ -285,6 +316,7 @@ window.PK_DATA = {
     {
      "seed": 17,
      "seed_label": "17",
+     "film_id": "ff7f940d02c",
      "poster": "/1MzikEP1A09dZFuQu5DBxJFPNH7.jpg",
      "poster_for": "雙囍",
      "title": "雙囍",
@@ -299,6 +331,7 @@ window.PK_DATA = {
     {
      "seed": 18,
      "seed_label": "18",
+     "film_id": "f29d9e52f90",
      "poster": "/6u8F23BammMeCWLvWITbFM2Nwbe.jpg",
      "poster_for": "粽邪 4：坤蒂拉娜",
      "title": "粽邪 4：坤蒂拉娜",
@@ -313,6 +346,7 @@ window.PK_DATA = {
     {
      "seed": 19,
      "seed_label": "19",
+     "film_id": "fb065c4aecc",
      "poster": "/smf7tL7UcRPfFSeFTbvii9sgNlp.jpg",
      "poster_for": "哥吉拉-0.0",
      "title": "哥吉拉-0.0",
@@ -327,6 +361,7 @@ window.PK_DATA = {
     {
      "seed": 20,
      "seed_label": "20",
+     "film_id": "fbc5ded65bd",
      "poster": "/pDKcLjN9lZQpMkBshCxVwo8mKin.jpg",
      "poster_for": "後室",
      "title": "後室",
@@ -341,6 +376,7 @@ window.PK_DATA = {
     {
      "seed": 21,
      "seed_label": "21",
+     "film_id": "f6f130e5dc6",
      "poster": "/39bH8Q3xy4xUfYinUWOhx3iVauV.jpg",
      "poster_for": "電影蠟筆小新：奇奇怪怪！我的妖怪假期",
      "title": "電影蠟筆小新：奇奇怪怪！我的妖怪假期",
@@ -355,6 +391,7 @@ window.PK_DATA = {
     {
      "seed": 22,
      "seed_label": "22",
+     "film_id": "fe7e0b80af0",
      "poster": "/2ce0xoPEjsKvc1HVPxftF29Rl73.jpg",
      "poster_for": "揭密日",
      "title": "揭密日",
@@ -369,6 +406,7 @@ window.PK_DATA = {
     {
      "seed": 23,
      "seed_label": "23",
+     "film_id": "f20dd90c9d1",
      "poster": "/yJxLZruKq4iodYteRk1WaKKoXV1.jpg",
      "poster_for": "橡樹街末日",
      "title": "橡樹街末日",
@@ -383,6 +421,7 @@ window.PK_DATA = {
     {
      "seed": 24,
      "seed_label": "24",
+     "film_id": "f9c1316687c",
      "poster": "/8CVxezsk8HLHC28FDbEHEfh6pMU.jpg",
      "poster_for": "泥面人",
      "title": "泥面人",
@@ -397,6 +436,7 @@ window.PK_DATA = {
     {
      "seed": 25,
      "seed_label": "25",
+     "film_id": "f0339922af9",
      "poster": "/kY3pGqJu62TPDINS2KZ0uQbTkz4.jpg",
      "poster_for": "野獸之心",
      "title": "野獸之心",
@@ -411,6 +451,7 @@ window.PK_DATA = {
     {
      "seed": 26,
      "seed_label": "26",
+     "film_id": "f3c48ccaac7",
      "poster": "/ceMT5i6aCdkm1cgAamJ6Fn2GTNE.jpg",
      "poster_for": "功夫",
      "title": "功夫",
@@ -425,6 +466,7 @@ window.PK_DATA = {
     {
      "seed": 27,
      "seed_label": "27",
+     "film_id": "f40e15e7caa",
      "poster": "/8Yi6mgiefgd6TDLb9uNlvuNVtlk.jpg",
      "poster_for": "汪汪隊立大功：恐龍大電影",
      "title": "汪汪隊立大功：恐龍大電影",
@@ -439,6 +481,7 @@ window.PK_DATA = {
     {
      "seed": 28,
      "seed_label": "28",
+     "film_id": "f84582c8418",
      "poster": "/a6j3pLB0P89TR7YkhD3k7MBkBqE.jpg",
      "poster_for": "電影哆啦A夢：新．大雄的海底鬼岩城",
      "title": "電影哆啦A夢：新．大雄的海底鬼岩城",
@@ -453,6 +496,7 @@ window.PK_DATA = {
     {
      "seed": 29,
      "seed_label": "29（外卡）",
+     "film_id": "fe617d3327a",
      "poster": "/dpxTT06JHQ9Xu95ZUlMfdP02kjD.jpg",
      "poster_for": "沙丘：第三部",
      "title": "沙丘：第三部",
@@ -467,6 +511,7 @@ window.PK_DATA = {
     {
      "seed": 30,
      "seed_label": "30（外卡）",
+     "film_id": "f6cb6718215",
      "poster": "/tOrRqoeBzLp4Iy7ZDgeONb39hnl.jpg",
      "poster_for": "高寮大劫",
      "title": "高寮大劫",
@@ -481,6 +526,7 @@ window.PK_DATA = {
     {
      "seed": 31,
      "seed_label": "31（外卡）",
+     "film_id": "f7f96eae0be",
      "poster": "/lBufpybggIqWg0AuQY3AE7GGOvT.jpg",
      "poster_for": "復仇者聯盟：末日崛起",
      "title": "復仇者聯盟：末日崛起",
@@ -495,6 +541,7 @@ window.PK_DATA = {
     {
      "seed": 32,
      "seed_label": "32（外卡）",
+     "film_id": "f4baabe87d5",
      "poster": "/r0s6CNO3IbIeGEyJwzuRdySc71d.jpg",
      "poster_for": "憤怒鳥玩電影3：全家總動員",
      "title": "憤怒鳥玩電影3：全家總動員",
@@ -507,11 +554,117 @@ window.PK_DATA = {
      "source": "theater_pages"
     }
    ],
-   "alternates": []
+   "alternates": [
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "fc9e3bd7d48",
+     "title": "海洋奇緣 (真人版)",
+     "country": "美國",
+     "release": "2026-07-08",
+     "total_tickets": 139717,
+     "tickets_text": "139,717",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f4d07034d51",
+     "title": "名偵探柯南 第30號殺人事件",
+     "country": "日本",
+     "release": "2026-11-06",
+     "total_tickets": 137333,
+     "tickets_text": "137,333",
+     "wildcard": false,
+     "note": "還在上映",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f914647d5e9",
+     "title": "抓馬戀人",
+     "country": "美國",
+     "release": "2026-04-02",
+     "total_tickets": 130333,
+     "tickets_text": "130,333",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f53bbd9554f",
+     "title": "寒戰1994",
+     "country": "香港",
+     "release": "2026-05-01",
+     "total_tickets": 127495,
+     "tickets_text": "127,495",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f5363d5a50e",
+     "title": "玩命航線",
+     "country": "美國",
+     "release": "2026-08-19",
+     "total_tickets": 115910,
+     "tickets_text": "115,910",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f9581ccf62f",
+     "title": "山羊巔峰",
+     "country": "美國",
+     "release": "2026-02-13",
+     "total_tickets": 111895,
+     "tickets_text": "111,895",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f50bd1bb44c",
+     "title": "李克寧 墓乃伊",
+     "country": "美國",
+     "release": "2026-04-15",
+     "total_tickets": 111455,
+     "tickets_text": "111,455",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "fe36bc9e1e3",
+     "title": "劇場版「暗殺教室」：我們的時光",
+     "country": "日本",
+     "release": "2026-03-27",
+     "total_tickets": 110829,
+     "tickets_text": "110,829",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    }
+   ]
   },
   {
    "id": "taiwan-8",
-   "display_name": "國片自己挺",
+   "category": "film",
+   "display_name": "今年的台灣電影",
    "name_candidates": [
     "國片自己挺",
     "台味年度冠軍",
@@ -533,6 +686,7 @@ window.PK_DATA = {
     {
      "seed": 1,
      "seed_label": "1",
+     "film_id": "f5ea357d209",
      "poster": "/gcI0YAg7qXr61H2LSj9rFtPzVXF.jpg",
      "poster_for": "冠軍之路",
      "title": "冠軍之路",
@@ -547,6 +701,7 @@ window.PK_DATA = {
     {
      "seed": 2,
      "seed_label": "2",
+     "film_id": "f0d119955a1",
      "poster": "/p9QLCtwefV6vw3QjtLl9bHrNDF2.jpg",
      "poster_for": "網紅老爸",
      "title": "網紅老爸",
@@ -561,6 +716,7 @@ window.PK_DATA = {
     {
      "seed": 3,
      "seed_label": "3",
+     "film_id": "ff7f940d02c",
      "poster": "/1MzikEP1A09dZFuQu5DBxJFPNH7.jpg",
      "poster_for": "雙囍",
      "title": "雙囍",
@@ -575,6 +731,7 @@ window.PK_DATA = {
     {
      "seed": 4,
      "seed_label": "4",
+     "film_id": "f29d9e52f90",
      "poster": "/6u8F23BammMeCWLvWITbFM2Nwbe.jpg",
      "poster_for": "粽邪 4：坤蒂拉娜",
      "title": "粽邪 4：坤蒂拉娜",
@@ -589,6 +746,7 @@ window.PK_DATA = {
     {
      "seed": 5,
      "seed_label": "5",
+     "film_id": "f3c48ccaac7",
      "poster": "/ceMT5i6aCdkm1cgAamJ6Fn2GTNE.jpg",
      "poster_for": "功夫",
      "title": "功夫",
@@ -603,6 +761,7 @@ window.PK_DATA = {
     {
      "seed": 6,
      "seed_label": "6",
+     "film_id": "f4d9f381cff",
      "poster": "/ixASE2x4h11tujN4sVHRtXPBCqg.jpg",
      "poster_for": "神木之島",
      "title": "神木之島",
@@ -617,6 +776,7 @@ window.PK_DATA = {
     {
      "seed": 7,
      "seed_label": "7",
+     "film_id": "f246882182b",
      "poster": "/iYqvffPL1wjG1J4Vs3pTRsL13kP.jpg",
      "poster_for": "超人再起",
      "title": "超人再起",
@@ -631,6 +791,7 @@ window.PK_DATA = {
     {
      "seed": 8,
      "seed_label": "8（外卡）",
+     "film_id": "f6cb6718215",
      "poster": "/tOrRqoeBzLp4Iy7ZDgeONb39hnl.jpg",
      "poster_for": "高寮大劫",
      "title": "高寮大劫",
@@ -643,11 +804,117 @@ window.PK_DATA = {
      "source": "theater_pages"
     }
    ],
-   "alternates": []
+   "alternates": [
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f062c0cad1a",
+     "title": "怎麼可能我家的祖先是你家的鬼",
+     "country": "中華民國",
+     "release": "2026-09-10",
+     "total_tickets": 62668,
+     "tickets_text": "62,668",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f7710800eb4",
+     "title": "死亡賭局",
+     "country": "中華民國",
+     "release": "2026-04-24",
+     "total_tickets": 54436,
+     "tickets_text": "54,436",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "ff2f4d77e1f",
+     "title": "死亡之握：鬼牽手",
+     "country": "中華民國",
+     "release": "2026-04-17",
+     "total_tickets": 54178,
+     "tickets_text": "54,178",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f4de53a729a",
+     "title": "腎上腺 母侵",
+     "country": "中華民國",
+     "release": "2026-06-12",
+     "total_tickets": 44581,
+     "tickets_text": "44,581",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f05bd88b736",
+     "title": "祭弒",
+     "country": "中華民國",
+     "release": "2026-04-19",
+     "total_tickets": 44043,
+     "tickets_text": "44,043",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f043fd92b93",
+     "title": "飛吧！熊鷹",
+     "country": "中華民國",
+     "release": "2026-04-09",
+     "total_tickets": 35786,
+     "tickets_text": "35,786",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f237d50956c",
+     "title": "世紀初戀 楊麗花",
+     "country": "中華民國",
+     "release": "2026-10-28",
+     "total_tickets": 32332,
+     "tickets_text": "32,332",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f3628e0ac70",
+     "title": "失樂園",
+     "country": "中華民國",
+     "release": "2026-04-19",
+     "total_tickets": 26509,
+     "tickets_text": "26,509",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    }
+   ]
   },
   {
    "id": "hollywood-16",
-   "display_name": "好萊塢擂台",
+   "category": "film",
+   "display_name": "今年的好萊塢大片",
    "name_candidates": [
     "好萊塢擂台",
     "美國大片誰最狂",
@@ -669,6 +936,7 @@ window.PK_DATA = {
     {
      "seed": 1,
      "seed_label": "1",
+     "film_id": "fd2b3f5dc14",
      "poster": "/2ECnnHWCdDOOWVxepZ4KVyZeFso.jpg",
      "poster_for": "蜘蛛人：重生日",
      "title": "蜘蛛人：重生日",
@@ -683,6 +951,7 @@ window.PK_DATA = {
     {
      "seed": 2,
      "seed_label": "2",
+     "film_id": "f4c8bd702dc",
      "poster": "/d7MiRRamaAe58DacYEo2ZgziBBv.jpg",
      "poster_for": "奧德賽",
      "title": "奧德賽",
@@ -697,6 +966,7 @@ window.PK_DATA = {
     {
      "seed": 3,
      "seed_label": "3",
+     "film_id": "f6854a3b34d",
      "poster": "/k27kmEQvkMHvx9R4hIPXg2opOOi.jpg",
      "poster_for": "狸想世界",
      "title": "狸想世界",
@@ -711,6 +981,7 @@ window.PK_DATA = {
     {
      "seed": 4,
      "seed_label": "4",
+     "film_id": "fe8e05c91f7",
      "poster": "/8IfNwMFlqggaZ5dcJo8t4QIaSPX.jpg",
      "poster_for": "玩具總動員5",
      "title": "玩具總動員5",
@@ -725,6 +996,7 @@ window.PK_DATA = {
     {
      "seed": 5,
      "seed_label": "5",
+     "film_id": "f5a7f86bce3",
      "poster": "/yAI5H1T6qzFPHml5PFC7rthjRU3.jpg",
      "poster_for": "超級瑪利歐銀河電影版",
      "title": "超級瑪利歐銀河電影版",
@@ -739,6 +1011,7 @@ window.PK_DATA = {
     {
      "seed": 6,
      "seed_label": "6",
+     "film_id": "f3780ceb24a",
      "poster": "/pep61TOT2GJjT0ck2JbtMwIZNyJ.jpg",
      "poster_for": "穿著Prada的惡魔2",
      "title": "穿著Prada的惡魔2",
@@ -753,6 +1026,7 @@ window.PK_DATA = {
     {
      "seed": 7,
      "seed_label": "7",
+     "film_id": "ff4be564593",
      "poster": "/jrubxFgThfkIU3lRjYFLGobYa8z.jpg",
      "poster_for": "極限返航",
      "title": "極限返航",
@@ -767,6 +1041,7 @@ window.PK_DATA = {
     {
      "seed": 8,
      "seed_label": "8",
+     "film_id": "fae0954547e",
      "poster": "/lVXZnG5oCJNsQlThZUgUg7EJPHU.jpg",
      "poster_for": "惡靈古堡：爆發夜",
      "title": "惡靈古堡：爆發夜",
@@ -781,6 +1056,7 @@ window.PK_DATA = {
     {
      "seed": 9,
      "seed_label": "9",
+     "film_id": "f55dfeb4560",
      "poster": "/vO2eh43E1fXUKXr17KI5jFKJt8A.jpg",
      "poster_for": "愛你致死不渝",
      "title": "愛你致死不渝",
@@ -795,6 +1071,7 @@ window.PK_DATA = {
     {
      "seed": 10,
      "seed_label": "10",
+     "film_id": "f05ea2591c3",
      "poster": "/nib2TDZ1AX6tlkWTCCwMX0ncdsw.jpg",
      "poster_for": "小小兵&大怪獸",
      "title": "小小兵&大怪獸",
@@ -809,6 +1086,7 @@ window.PK_DATA = {
     {
      "seed": 11,
      "seed_label": "11",
+     "film_id": "f5fafd87a80",
      "poster": "/rNDmBoFFYSwF62sWthIo3Bum1uj.jpg",
      "poster_for": "麥可傑克森",
      "title": "麥可傑克森",
@@ -823,6 +1101,7 @@ window.PK_DATA = {
     {
      "seed": 12,
      "seed_label": "12",
+     "film_id": "fbc5ded65bd",
      "poster": "/pDKcLjN9lZQpMkBshCxVwo8mKin.jpg",
      "poster_for": "後室",
      "title": "後室",
@@ -837,6 +1116,7 @@ window.PK_DATA = {
     {
      "seed": 13,
      "seed_label": "13",
+     "film_id": "fe7e0b80af0",
      "poster": "/2ce0xoPEjsKvc1HVPxftF29Rl73.jpg",
      "poster_for": "揭密日",
      "title": "揭密日",
@@ -851,6 +1131,7 @@ window.PK_DATA = {
     {
      "seed": 14,
      "seed_label": "14",
+     "film_id": "f20dd90c9d1",
      "poster": "/yJxLZruKq4iodYteRk1WaKKoXV1.jpg",
      "poster_for": "橡樹街末日",
      "title": "橡樹街末日",
@@ -865,6 +1146,7 @@ window.PK_DATA = {
     {
      "seed": 15,
      "seed_label": "15",
+     "film_id": "f9c1316687c",
      "poster": "/8CVxezsk8HLHC28FDbEHEfh6pMU.jpg",
      "poster_for": "泥面人",
      "title": "泥面人",
@@ -879,6 +1161,7 @@ window.PK_DATA = {
     {
      "seed": 16,
      "seed_label": "16",
+     "film_id": "f0339922af9",
      "poster": "/kY3pGqJu62TPDINS2KZ0uQbTkz4.jpg",
      "poster_for": "野獸之心",
      "title": "野獸之心",
@@ -891,11 +1174,117 @@ window.PK_DATA = {
      "source": "tfai_opendata"
     }
    ],
-   "alternates": []
+   "alternates": [
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f40e15e7caa",
+     "title": "汪汪隊立大功：恐龍大電影",
+     "country": "美國",
+     "release": "2026-08-14",
+     "total_tickets": 156925,
+     "tickets_text": "156,925",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "fc9e3bd7d48",
+     "title": "海洋奇緣 (真人版)",
+     "country": "美國",
+     "release": "2026-07-08",
+     "total_tickets": 139717,
+     "tickets_text": "139,717",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f914647d5e9",
+     "title": "抓馬戀人",
+     "country": "美國",
+     "release": "2026-04-02",
+     "total_tickets": 130333,
+     "tickets_text": "130,333",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f5363d5a50e",
+     "title": "玩命航線",
+     "country": "美國",
+     "release": "2026-08-19",
+     "total_tickets": 115910,
+     "tickets_text": "115,910",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f9581ccf62f",
+     "title": "山羊巔峰",
+     "country": "美國",
+     "release": "2026-02-13",
+     "total_tickets": 111895,
+     "tickets_text": "111,895",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f50bd1bb44c",
+     "title": "李克寧 墓乃伊",
+     "country": "美國",
+     "release": "2026-04-15",
+     "total_tickets": 111455,
+     "tickets_text": "111,455",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "fbc05706f38",
+     "title": "天眼浩劫",
+     "country": "美國",
+     "release": "2026-02-06",
+     "total_tickets": 108487,
+     "tickets_text": "108,487",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f9d5f32f92e",
+     "title": "另一個媽咪",
+     "country": "美國",
+     "release": "2026-10-08",
+     "total_tickets": 107621,
+     "tickets_text": "107,621",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    }
+   ]
   },
   {
    "id": "horror-16",
-   "display_name": "今年最毛的一部",
+   "category": "film",
+   "display_name": "今年的恐怖片",
    "name_candidates": [
     "今年最毛的一部",
     "不敢關燈 16 強",
@@ -905,7 +1294,7 @@ window.PK_DATA = {
    "visible": true,
    "status": "draft",
    "status_note": "類型待人工確認",
-   "tagline": "今年讓你不敢關燈的是哪一部",
+   "tagline": "讓你不敢關燈的是哪一部",
    "description": "暫定片單：恐怖片 16 部，依官方累計票數排序（哪些片算恐怖片待人工確認）。",
    "seed_basis": "tickets_desc",
    "seed_basis_text": "依官方累計票數由高到低排種子。哪些片算恐怖片，還在逐片核對。",
@@ -917,6 +1306,7 @@ window.PK_DATA = {
     {
      "seed": 1,
      "seed_label": "1",
+     "film_id": "fae0954547e",
      "poster": "/lVXZnG5oCJNsQlThZUgUg7EJPHU.jpg",
      "poster_for": "惡靈古堡：爆發夜",
      "title": "惡靈古堡：爆發夜",
@@ -931,6 +1321,7 @@ window.PK_DATA = {
     {
      "seed": 2,
      "seed_label": "2",
+     "film_id": "f55dfeb4560",
      "poster": "/vO2eh43E1fXUKXr17KI5jFKJt8A.jpg",
      "poster_for": "愛你致死不渝",
      "title": "愛你致死不渝",
@@ -945,6 +1336,7 @@ window.PK_DATA = {
     {
      "seed": 3,
      "seed_label": "3",
+     "film_id": "fbc5ded65bd",
      "poster": "/pDKcLjN9lZQpMkBshCxVwo8mKin.jpg",
      "poster_for": "後室",
      "title": "後室",
@@ -959,6 +1351,7 @@ window.PK_DATA = {
     {
      "seed": 4,
      "seed_label": "4",
+     "film_id": "f50bd1bb44c",
      "poster": "/ifAfTlxNblB1Hpye7PuOrv3NUWo.jpg",
      "poster_for": "李克寧 墓乃伊",
      "title": "李克寧 墓乃伊",
@@ -973,6 +1366,7 @@ window.PK_DATA = {
     {
      "seed": 5,
      "seed_label": "5",
+     "film_id": "fa42a55d360",
      "poster": "/oRXf8V8B3i80u3ZHmIOpRsKae0k.jpg",
      "poster_for": "驚聲尖笑",
      "title": "驚聲尖笑",
@@ -987,6 +1381,7 @@ window.PK_DATA = {
     {
      "seed": 6,
      "seed_label": "6",
+     "film_id": "ff2f4d77e1f",
      "poster": "/dOXzlJeEXGNMkxiLOfmujY136zP.jpg",
      "poster_for": "死亡之握：鬼牽手",
      "title": "死亡之握：鬼牽手",
@@ -1001,6 +1396,7 @@ window.PK_DATA = {
     {
      "seed": 7,
      "seed_label": "7",
+     "film_id": "fed47aad256",
      "poster": "/4iWnb67ay2UeGNURe4WmF4MEwtO.jpg",
      "poster_for": "陰兒房：穿越陰深處",
      "title": "陰兒房：穿越陰深處",
@@ -1015,6 +1411,7 @@ window.PK_DATA = {
     {
      "seed": 8,
      "seed_label": "8",
+     "film_id": "f7c7b9d01bf",
      "poster": "/rpVackYVz9HGfMz7uKjIGH7W2YI.jpg",
      "poster_for": "重返沉默之丘",
      "title": "重返沉默之丘",
@@ -1029,6 +1426,7 @@ window.PK_DATA = {
     {
      "seed": 9,
      "seed_label": "9",
+     "film_id": "f00f60bfec2",
      "poster": "/bSji4VeHFGPXDToVZXSbWWCibRb.jpg",
      "poster_for": "殺木池：鬼水禁地",
      "title": "殺木池：鬼水禁地",
@@ -1043,6 +1441,7 @@ window.PK_DATA = {
     {
      "seed": 10,
      "seed_label": "10",
+     "film_id": "f751bfc0026",
      "poster": "/ifwgHdNobcGGSnL3neGH4n5Y4WB.jpg",
      "poster_for": "屍變焚場",
      "title": "屍變焚場",
@@ -1057,6 +1456,7 @@ window.PK_DATA = {
     {
      "seed": 11,
      "seed_label": "11",
+     "film_id": "fed99d1a911",
      "poster": "/6101Vi0RXKjzjzu92PiXQg8ZkkP.jpg",
      "poster_for": "弒婚遊戲：2度開局",
      "title": "弒婚遊戲：2度開局",
@@ -1071,6 +1471,7 @@ window.PK_DATA = {
     {
      "seed": 12,
      "seed_label": "12",
+     "film_id": "f4c99a987e1",
      "poster": "/wcm09e232izMfEPqhgS1hRILFqK.jpg",
      "poster_for": "荒島囚救",
      "title": "荒島囚救",
@@ -1085,6 +1486,7 @@ window.PK_DATA = {
     {
      "seed": 13,
      "seed_label": "13",
+     "film_id": "f2a961d3078",
      "poster": "/v9T6BETu3lrf6lwuJVCZ0kqRFel.jpg",
      "poster_for": "驚聲尖叫 7",
      "title": "驚聲尖叫 7",
@@ -1099,6 +1501,7 @@ window.PK_DATA = {
     {
      "seed": 14,
      "seed_label": "14",
+     "film_id": "f86e205b86d",
      "poster": "/xHLVXu5gZAY0jeQ5BTktDA7ZlSW.jpg",
      "poster_for": "28年毀滅倒數：人骨聖殿",
      "title": "28年毀滅倒數：人骨聖殿",
@@ -1113,6 +1516,7 @@ window.PK_DATA = {
     {
      "seed": 15,
      "seed_label": "15",
+     "film_id": "fa9612aae80",
      "poster": "/wVBZHNyz6OGNkK4mTgwvUWzfCRH.jpg",
      "poster_for": "他們要殺你",
      "title": "他們要殺你",
@@ -1127,6 +1531,7 @@ window.PK_DATA = {
     {
      "seed": 16,
      "seed_label": "16",
+     "film_id": "ff9a43a8d57",
      "poster": "/zQOqEyTVmeWNjmmaRorLf93risc.jpg",
      "poster_for": "科學新娘！",
      "title": "科學新娘！",
@@ -1139,11 +1544,91 @@ window.PK_DATA = {
      "source": "tfai_opendata"
     }
    ],
-   "alternates": []
+   "alternates": [
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f9d5f32f92e",
+     "title": "另一個媽咪",
+     "country": "美國",
+     "release": "2026-10-08",
+     "total_tickets": 107621,
+     "tickets_text": "107,621",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f05bd88b736",
+     "title": "祭弒",
+     "country": "中華民國",
+     "release": "2026-04-19",
+     "total_tickets": 44043,
+     "tickets_text": "44,043",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f66adaf7f4a",
+     "title": "邪降：覺醒",
+     "country": "泰國",
+     "release": "2026-03-20",
+     "total_tickets": 29469,
+     "tickets_text": "29,469",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "fd554833792",
+     "title": "鬼上車",
+     "country": "美國",
+     "release": "2026-06-18",
+     "total_tickets": 20608,
+     "tickets_text": "20,608",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f345e534968",
+     "title": "猩瘋血雨",
+     "country": "美國",
+     "release": "2026-01-30",
+     "total_tickets": 9377,
+     "tickets_text": "9,377",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "fd4bf434670",
+     "title": "陰魂旅社",
+     "country": "美國",
+     "release": "2026-06-10",
+     "total_tickets": 5252,
+     "tickets_text": "5,252",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    }
+   ]
   },
   {
    "id": "anime-16",
-   "display_name": "東京來的對手",
+   "category": "film",
+   "display_name": "今年的日本電影",
    "name_candidates": [
     "年度動畫王",
     "大銀幕動畫擂台",
@@ -1165,6 +1650,7 @@ window.PK_DATA = {
     {
      "seed": 1,
      "seed_label": "1",
+     "film_id": "f3172eb465f",
      "poster": "/vsre1rnZ9mA8Tb4Lejp1UbZ6ca9.jpg",
      "poster_for": "名偵探柯南 高速公路的墮天使",
      "title": "名偵探柯南 高速公路的墮天使",
@@ -1179,6 +1665,7 @@ window.PK_DATA = {
     {
      "seed": 2,
      "seed_label": "2",
+     "film_id": "fe05d9ca9d0",
      "poster": "/AuScmbIwpqa12bwhorWEdo9LZX.jpg",
      "poster_for": "劇場版 吉伊卡哇 人魚島的秘密",
      "title": "劇場版 吉伊卡哇 人魚島的秘密",
@@ -1193,6 +1680,7 @@ window.PK_DATA = {
     {
      "seed": 3,
      "seed_label": "3",
+     "film_id": "fb065c4aecc",
      "poster": "/smf7tL7UcRPfFSeFTbvii9sgNlp.jpg",
      "poster_for": "哥吉拉-0.0",
      "title": "哥吉拉-0.0",
@@ -1207,6 +1695,7 @@ window.PK_DATA = {
     {
      "seed": 4,
      "seed_label": "4",
+     "film_id": "f6f130e5dc6",
      "poster": "/39bH8Q3xy4xUfYinUWOhx3iVauV.jpg",
      "poster_for": "電影蠟筆小新：奇奇怪怪！我的妖怪假期",
      "title": "電影蠟筆小新：奇奇怪怪！我的妖怪假期",
@@ -1221,6 +1710,7 @@ window.PK_DATA = {
     {
      "seed": 5,
      "seed_label": "5",
+     "film_id": "f84582c8418",
      "poster": "/a6j3pLB0P89TR7YkhD3k7MBkBqE.jpg",
      "poster_for": "電影哆啦A夢：新．大雄的海底鬼岩城",
      "title": "電影哆啦A夢：新．大雄的海底鬼岩城",
@@ -1235,6 +1725,7 @@ window.PK_DATA = {
     {
      "seed": 6,
      "seed_label": "6",
+     "film_id": "f4d07034d51",
      "poster": "/qf0gFuTgDlMsI5cJmpK1S15fFGF.jpg",
      "poster_for": "名偵探柯南 第30號殺人事件",
      "title": "名偵探柯南 第30號殺人事件",
@@ -1249,6 +1740,7 @@ window.PK_DATA = {
     {
      "seed": 7,
      "seed_label": "7",
+     "film_id": "f9581ccf62f",
      "poster": "/1BkdscLOGFfKEAb3pbnCxe0ncXX.jpg",
      "poster_for": "山羊巔峰",
      "title": "山羊巔峰",
@@ -1263,6 +1755,7 @@ window.PK_DATA = {
     {
      "seed": 8,
      "seed_label": "8",
+     "film_id": "fe36bc9e1e3",
      "poster": "/xPYHFCmiz9Oc4ZrIxpxIqGuzWF0.jpg",
      "poster_for": "劇場版「暗殺教室」：我們的時光",
      "title": "劇場版「暗殺教室」：我們的時光",
@@ -1277,6 +1770,7 @@ window.PK_DATA = {
     {
      "seed": 9,
      "seed_label": "9",
+     "film_id": "fd50114b579",
      "poster": "/uqN6xWv2gardy3WAhzCfu4imzFZ.jpg",
      "poster_for": "催眠麥克風",
      "title": "催眠麥克風",
@@ -1291,6 +1785,7 @@ window.PK_DATA = {
     {
      "seed": 10,
      "seed_label": "10",
+     "film_id": "f5c78a7a42d",
      "poster": "/x2xLnSgaMN2ODozYBzCdV5mKmyO.jpg",
      "poster_for": "劇場版 魔法少女小圓〈瓦爾普吉斯的迴天〉",
      "title": "劇場版 魔法少女小圓〈瓦爾普吉斯的迴天〉",
@@ -1305,6 +1800,7 @@ window.PK_DATA = {
     {
      "seed": 11,
      "seed_label": "11",
+     "film_id": "fe73d02d45e",
      "poster": "/nSNHGYHXDckxSxLsVithEX7hiuy.jpg",
      "poster_for": "新劇場版 銀魂 -吉原大炎上-",
      "title": "新劇場版 銀魂 -吉原大炎上-",
@@ -1319,6 +1815,7 @@ window.PK_DATA = {
     {
      "seed": 12,
      "seed_label": "12",
+     "film_id": "fbbc73e3501",
      "poster": "/wfbQb2XmEwyqLi3htVyXAxFM2rN.jpg",
      "poster_for": "關於我轉生變成史萊姆這檔事 劇場版 蒼海之淚篇",
      "title": "關於我轉生變成史萊姆這檔事 劇場版 蒼海之淚篇",
@@ -1333,6 +1830,7 @@ window.PK_DATA = {
     {
      "seed": 13,
      "seed_label": "13",
+     "film_id": "fafc59fe2b3",
      "poster": "/3idr7umw1eZ6NdSbn1eClvUZjc6.jpg",
      "poster_for": "機動戰士鋼彈 閃光的哈薩威 喀耳刻的魔女",
      "title": "機動戰士鋼彈 閃光的哈薩威 喀耳刻的魔女",
@@ -1347,6 +1845,7 @@ window.PK_DATA = {
     {
      "seed": 14,
      "seed_label": "14",
+     "film_id": "fe4b7ba3220",
      "poster": "/cczZ6zhA1dvMZl57xMM4uEQZwDg.jpg",
      "poster_for": "致遙不可及彼方的你",
      "title": "致遙不可及彼方的你",
@@ -1361,6 +1860,7 @@ window.PK_DATA = {
     {
      "seed": 15,
      "seed_label": "15",
+     "film_id": "f85c9bbdb74",
      "poster": "/9vubI8KwZIOKye9tOoHVpftPNt3.jpg",
      "poster_for": "劇場版 「BanG Dream! Ave Mujica prima aurora」",
      "title": "劇場版 「BanG Dream! Ave Mujica prima aurora」",
@@ -1375,6 +1875,7 @@ window.PK_DATA = {
     {
      "seed": 16,
      "seed_label": "16",
+     "film_id": "f37af6de7f6",
      "poster": "/unI9jtFPFOmvm6bk4qwKAEr361j.jpg",
      "poster_for": "劇場版 我內心的糟糕念頭",
      "title": "劇場版 我內心的糟糕念頭",
@@ -1387,11 +1888,78 @@ window.PK_DATA = {
      "source": "tfai_opendata"
     }
    ],
-   "alternates": []
+   "alternates": [
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "fea89fe74f7",
+     "title": "青春豬頭少年不會夢到親愛好朋友",
+     "country": "日本",
+     "release": "2026-11-06",
+     "total_tickets": 27944,
+     "tickets_text": "27,944",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "ff99e58eb00",
+     "title": "劇場版 少女樂團吶喊吧【後篇】-嗨, 未來-",
+     "country": "日本",
+     "release": "2026-01-24",
+     "total_tickets": 19812,
+     "tickets_text": "19,812",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f35e4027637",
+     "title": "電影屁屁偵探：星星與月亮",
+     "country": "日本",
+     "release": "2026-01-23",
+     "total_tickets": 19197,
+     "tickets_text": "19,197",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f4df40ef53c",
+     "title": "角落小夥伴電影版：從天而降的雲之冒險",
+     "country": "日本",
+     "release": "2026-10-08",
+     "total_tickets": 15591,
+     "tickets_text": "15,591",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": null,
+     "seed_label": "候補",
+     "film_id": "f39321eeaff",
+     "title": "劇場版 銀河特急 Milky☆Subway",
+     "country": "日本",
+     "release": "2026-04-17",
+     "total_tickets": 12984,
+     "tickets_text": "12,984",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    }
+   ]
   },
   {
    "id": "cinephile-16",
-   "display_name": "懂片的來",
+   "category": "film",
+   "display_name": "影迷在討論的片",
    "name_candidates": [
     "影迷話題王",
     "今年影迷都在聊",
@@ -1399,12 +1967,12 @@ window.PK_DATA = {
    ],
    "size": 16,
    "visible": true,
-   "status": "placeholder",
-   "status_note": "景富已決定改成『台灣影迷圈整年度都在討論的片』，可和其他場重複；名稱候選取自分類提案的影迷向場（待景富核准）。（備註欄的影評分數線索已於 2026-11-28 清掉，原始內容備份在 input/cinephile-16-notes-backup.json）",
-   "tagline": "佔位：之後改成影迷圈整年都在討論的片",
-   "description": "佔位片單：目前放的是影評分數篩出的 16 部。景富已決定改成「台灣影迷圈整年度都在討論的片」，可和其他場重複，片單之後換掉。",
+   "status": "draft",
+   "status_note": "",
+   "tagline": "影迷圈整年都在聊的片",
+   "description": "編輯精選：今年影迷圈值得聊的 16 部。",
    "seed_basis": "tickets_desc",
-   "seed_basis_text": "目前依官方累計票數由高到低排種子（佔位）。",
+   "seed_basis_text": "種子依官方累計票數由高到低排，沒有票數的片排在最後幾個種子。",
    "lineup_version": "draft-2026-11-27",
    "lineup_version_date": "2026-11-27",
    "data_cutoff": "2026-11-22",
@@ -1413,13 +1981,14 @@ window.PK_DATA = {
     {
      "seed": 1,
      "seed_label": "1",
-     "poster": "/eaqgejzhxIJHAwC7kBbwZ2dBJgH.jpg",
-     "poster_for": "藍色監獄",
-     "title": "藍色監獄",
-     "country": "日本",
-     "release": "2026-08-12",
-     "total_tickets": 49180,
-     "tickets_text": "49,180",
+     "film_id": "fbc5ded65bd",
+     "poster": "/pDKcLjN9lZQpMkBshCxVwo8mKin.jpg",
+     "poster_for": "後室",
+     "title": "後室",
+     "country": "美國",
+     "release": "2026-05-25",
+     "total_tickets": 293537,
+     "tickets_text": "293,537",
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -1427,13 +1996,12 @@ window.PK_DATA = {
     {
      "seed": 2,
      "seed_label": "2",
-     "poster": "/roOo3p5xBdeBYcq3BB8xtvVA7ri.jpg",
-     "poster_for": "宛如星辰的你",
-     "title": "宛如星辰的你",
-     "country": "日本",
-     "release": "2026-10-16",
-     "total_tickets": 42282,
-     "tickets_text": "42,282",
+     "film_id": "f914647d5e9",
+     "title": "抓馬戀人",
+     "country": "美國",
+     "release": "2026-04-02",
+     "total_tickets": 130333,
+     "tickets_text": "130,333",
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -1441,13 +2009,12 @@ window.PK_DATA = {
     {
      "seed": 3,
      "seed_label": "3",
-     "poster": "/wcm09e232izMfEPqhgS1hRILFqK.jpg",
-     "poster_for": "荒島囚救",
-     "title": "荒島囚救",
+     "film_id": "f1647816fcd",
+     "title": "挖掘者",
      "country": "美國",
-     "release": "2026-01-29",
-     "total_tickets": 27485,
-     "tickets_text": "27,485",
+     "release": "2026-10-01",
+     "total_tickets": 72160,
+     "tickets_text": "72,160",
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -1455,13 +2022,12 @@ window.PK_DATA = {
     {
      "seed": 4,
      "seed_label": "4",
-     "poster": "/xHLVXu5gZAY0jeQ5BTktDA7ZlSW.jpg",
-     "poster_for": "28年毀滅倒數：人骨聖殿",
-     "title": "28年毀滅倒數：人骨聖殿",
+     "film_id": "fffac1c1c55",
+     "title": "實境誘捕",
      "country": "美國",
-     "release": "2026-01-16",
-     "total_tickets": 22516,
-     "tickets_text": "22,516",
+     "release": "2026-09-24",
+     "total_tickets": 24043,
+     "tickets_text": "24,043",
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -1469,6 +2035,7 @@ window.PK_DATA = {
     {
      "seed": 5,
      "seed_label": "5",
+     "film_id": "f51d5f99a64",
      "poster": "/ieRn5Qpin3YbB1yENuIrXplWruf.jpg",
      "poster_for": "情感的價值",
      "title": "情感的價值",
@@ -1483,13 +2050,12 @@ window.PK_DATA = {
     {
      "seed": 6,
      "seed_label": "6",
-     "poster": "/nwoP8tsFcmCrvvbXq7xKMeFnZCz.jpg",
-     "poster_for": "盜音天才",
-     "title": "盜音天才",
-     "country": "美國",
-     "release": "2026-06-05",
-     "total_tickets": 16861,
-     "tickets_text": "16,861",
+     "film_id": "fa9bf305065",
+     "title": "超拖樂團之我要幹大事啦！",
+     "country": "加拿大",
+     "release": "2026-08-14",
+     "total_tickets": 19166,
+     "tickets_text": "19,166",
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -1497,6 +2063,7 @@ window.PK_DATA = {
     {
      "seed": 7,
      "seed_label": "7",
+     "film_id": "f21ca9d5e27",
      "poster": "/wFBzZYlOZTorw0I4PRfXkjqttKE.jpg",
      "poster_for": "哈姆奈特",
      "title": "哈姆奈特",
@@ -1511,6 +2078,7 @@ window.PK_DATA = {
     {
      "seed": 8,
      "seed_label": "8",
+     "film_id": "f93b4f84ab8",
      "poster": "/rMDdsfGh1Lcurcxs9Clypfu9jsr.jpg",
      "poster_for": "你是不會當樹嗎",
      "title": "你是不會當樹嗎",
@@ -1525,13 +2093,12 @@ window.PK_DATA = {
     {
      "seed": 9,
      "seed_label": "9",
-     "poster": "/7V5IkeYnJ0VEOHYpKNx3A0opDpm.jpg",
-     "poster_for": "愛的魔樣",
-     "title": "愛的魔樣",
+     "film_id": "f54c96fe9f0",
+     "title": "開放性邀請",
      "country": "美國",
-     "release": "2026-08-14",
-     "total_tickets": 7659,
-     "tickets_text": "7,659",
+     "release": "2026-08-23",
+     "total_tickets": 9256,
+     "tickets_text": "9,256",
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -1539,6 +2106,7 @@ window.PK_DATA = {
     {
      "seed": 10,
      "seed_label": "10",
+     "film_id": "fd2fd417600",
      "poster": "/dUw2DBYex7jUnvRerWq09keIgbO.jpg",
      "poster_for": "狂野時代",
      "title": "狂野時代",
@@ -1553,6 +2121,20 @@ window.PK_DATA = {
     {
      "seed": 11,
      "seed_label": "11",
+     "film_id": "f174cba3db2",
+     "title": "世界的主人",
+     "country": "韓國",
+     "release": "2026-06-29",
+     "total_tickets": 6620,
+     "tickets_text": "6,620",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata"
+    },
+    {
+     "seed": 12,
+     "seed_label": "12",
+     "film_id": "f6448e60c75",
      "poster": "/mkuD0gGMX4ryGmbvTt4yHxHROsN.jpg",
      "poster_for": "寶貝對不起",
      "title": "寶貝對不起",
@@ -1565,22 +2147,9 @@ window.PK_DATA = {
      "source": "tfai_opendata"
     },
     {
-     "seed": 12,
-     "seed_label": "12",
-     "poster": "/fpx5DNWYiXHLLWdV9uGxMnepVvb.jpg",
-     "poster_for": "總統的蛋糕",
-     "title": "總統的蛋糕",
-     "country": "伊拉克",
-     "release": "2026-02-26",
-     "total_tickets": 6084,
-     "tickets_text": "6,084",
-     "wildcard": false,
-     "note": "",
-     "source": "tfai_opendata"
-    },
-    {
      "seed": 13,
      "seed_label": "13",
+     "film_id": "f4491c7470a",
      "poster": "/ajgu6khiXWeV6RlvzrZNWYn03UW.jpg",
      "poster_for": "只是一場意外",
      "title": "只是一場意外",
@@ -1595,11 +2164,12 @@ window.PK_DATA = {
     {
      "seed": 14,
      "seed_label": "14",
+     "film_id": "f7b81b97c12",
      "poster": "/5hLiXAqZ3xTHExOIsxYANIswBjZ.jpg",
      "poster_for": "聽見墜落之聲",
      "title": "聽見墜落之聲",
      "country": "德國",
-     "release": "2026-02-06",
+     "release": "2026-01-03",
      "total_tickets": 4263,
      "tickets_text": "4,263",
      "wildcard": false,
@@ -1608,73 +2178,72 @@ window.PK_DATA = {
     },
     {
      "seed": 15,
-     "seed_label": "15",
-     "poster": "/5eX7Q3yuIuCG7TLJVApOjwnPpkX.jpg",
-     "poster_for": "媽的踹爆你",
-     "title": "媽的踹爆你",
-     "country": "美國",
-     "release": "2026-03-13",
-     "total_tickets": 2252,
-     "tickets_text": "2,252",
-     "wildcard": false,
-     "note": "",
-     "source": "tfai_opendata"
+     "seed_label": "15（外卡）",
+     "film_id": "ff98a93e7cf",
+     "title": "黑球",
+     "country": "頁面未列國別",
+     "release": "2026-11-20",
+     "total_tickets": null,
+     "tickets_text": "官方票數尚未公布",
+     "wildcard": true,
+     "wildcard_label": "票數未公布",
+     "note": "11-20 上映，官方累計票數截至 11-22 尚未收錄；官方公布後應改回一般片並補票數",
+     "source": "theater_pages"
     },
     {
      "seed": 16,
-     "seed_label": "16",
-     "poster": "/qiCCfUjclsiw288OK5VW29u1KZ7.jpg",
-     "poster_for": "藍色亞馬遜",
-     "title": "藍色亞馬遜",
-     "country": "巴西",
-     "release": "2026-06-17",
-     "total_tickets": 2125,
-     "tickets_text": "2,125",
-     "wildcard": false,
+     "seed_label": "16（外卡）",
+     "film_id": "f6884caab47",
+     "title": "袒裎相見",
+     "country": "頁面未列國別",
+     "release": "2026-12-04",
+     "total_tickets": null,
+     "tickets_text": "官方票數尚未公布",
+     "wildcard": true,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "theater_pages"
     }
    ],
    "alternates": [
     {
      "seed": null,
      "seed_label": "候補",
-     "poster": "",
-     "title": "紐約攝影師的日與夜",
+     "film_id": "f20e81ac29f",
+     "title": "重擊人生",
      "country": "美國",
-     "release": "2026-10-16",
-     "total_tickets": 796,
-     "tickets_text": "796",
+     "release": "2026-01-23",
+     "total_tickets": 9625,
+     "tickets_text": "9,625",
      "wildcard": false,
-     "note": "影評綜合分 82（Wikidata 取值 11-17）；Q131428368",
+     "note": "",
      "source": "tfai_opendata"
     },
     {
      "seed": null,
      "seed_label": "候補",
-     "poster": "/r4fW3c6x5ao115YkPHKNssRquWR.jpg",
-     "poster_for": "大檢察官",
-     "title": "大檢察官",
-     "country": "法國",
-     "release": "2026-04-24",
-     "total_tickets": 1870,
-     "tickets_text": "1,870",
+     "film_id": "fcee30e2403",
+     "title": "魅影巨星",
+     "country": "美國",
+     "release": "2026-04-17",
+     "total_tickets": 9344,
+     "tickets_text": "9,344",
      "wildcard": false,
-     "note": "影評綜合分 85（Wikidata 取值 11-17）；Q133852989；因《藍色監獄》《宛如星辰的你》依票數進入本場，暫列候補",
+     "note": "",
      "source": "tfai_opendata"
     },
     {
      "seed": null,
      "seed_label": "候補",
-     "poster": "/9mkLV32jOUXhC8uQaw7zV9ymm8Y.jpg",
-     "poster_for": "這年夏天，愛之尋謎",
-     "title": "這年夏天，愛之尋謎",
-     "country": "西班牙",
-     "release": "2026-07-24",
-     "total_tickets": 1179,
-     "tickets_text": "1,179",
+     "film_id": "f8a0c512b61",
+     "poster": "/fpx5DNWYiXHLLWdV9uGxMnepVvb.jpg",
+     "poster_for": "總統的蛋糕",
+     "title": "總統的蛋糕",
+     "country": "伊拉克",
+     "release": "2026-02-26",
+     "total_tickets": 6084,
+     "tickets_text": "6,084",
      "wildcard": false,
-     "note": "影評綜合分 77（Wikidata 取值 11-17）；Q128787358；因《藍色監獄》《宛如星辰的你》依票數進入本場，暫列候補",
+     "note": "",
      "source": "tfai_opendata"
     }
    ]

@@ -128,9 +128,9 @@ if (typeof module !== 'undefined') module.exports = PKVote;
 })();
 </script>
 <meta name="robots" content="noindex,nofollow">
-<title>2026 年度電影 PK 賽｜影視追劇研究所（原型）</title>
+<title>2026 影視 PK｜影視追劇研究所（原型）</title>
 <!--
-  年度電影 PK 賽 — 可點的手機版原型（待景富核准，未上線）
+  2026 影視 PK — 可點的手機版原型（待景富核准，未上線）
   - 單檔：版面、程式都在這個檔；片單在 data/pools.js（換片單不用改這個檔）
   - 對戰可離線；選填的海報縮圖從 TMDB 載入
   - 不儲存：不使用瀏覽器儲存功能；重新整理就是重來
@@ -169,7 +169,7 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   .pool:after{content:"→";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:22px}
   .sz{position:absolute;inset:0 auto 0 0;width:82px;display:flex;align-items:center;justify-content:center;gap:3px;background:radial-gradient(circle,var(--ink) 0 2px,transparent 2.5px) 5px center/6px 14px repeat-y,var(--stub);border-right:1.5px dashed var(--ink);font-size:12px;padding-left:6px;font-weight:700}
   .sz b{font:900 32px/1 system-ui;letter-spacing:-.08em}
-  .nm{font-size:22px;line-height:1.25;font-weight:900;letter-spacing:-.04em}.tg{font-size:13px;margin-top:5px}
+  .nm{font-size:25px;line-height:1.2;font-weight:900;letter-spacing:-.045em}.tg{font-size:13.5px;margin-top:7px}
   .bd,.wc{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;background:#e8e0f7;color:#4b3867;padding:2px 6px;margin:5px 4px 0 0}.bd.ph{background:#e8e6e3;color:#55525a}
   #vBattle,#vChamp,#vCard,.about{max-width:640px;margin:auto}
   .bhead,.row2,.seg{display:flex;gap:10px;align-items:center}.pn{flex:1;font-size:14px}.rd{font-weight:850;font-variant-numeric:tabular-nums}
@@ -197,7 +197,7 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   .fallback{display:none}.fallback.on{display:block}textarea{width:100%;min-height:110px}.next{margin-top:16px;border-top:1px dashed var(--rule);padding-top:14px}
   .about{overflow-wrap:anywhere}.about h3{margin:20px 0 8px;border-bottom:1px solid var(--rule)}.about li{margin-bottom:5px}.about ul{padding-left:20px}
   footer{margin-top:28px;padding-top:16px;border-top:2px solid var(--ink);font-size:12px;color:var(--muted)}footer p{margin-bottom:5px}.link{min-height:48px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;font-weight:800}
-  @media(max-width:680px){.pools{grid-template-columns:1fr;gap:12px}.pool{min-height:102px}.mast{gap:6px}.hero{grid-template-columns:minmax(0,1fr) 28%;padding:22px 16px}.hero p{font-size:13px}.art{width:100%}.nm{font-size:20px}.sz{width:70px}.pool{padding-left:84px}.mast .proto{font-size:11px}.section-title{margin-top:18px}}
+  @media(max-width:680px){.pools{grid-template-columns:1fr;gap:12px}.pool{min-height:102px}.mast{gap:6px}.hero{grid-template-columns:minmax(0,1fr) 34%;padding:22px 14px}.hero p{font-size:13px}.art{width:100%}.nm{font-size:22px}.sz{width:70px}.pool{padding-left:84px}.mast .proto{font-size:11px}.section-title{margin-top:18px}}
   .feedback{margin-top:18px;max-width:640px}
   summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:750}
   .feedback summary{border-block:1px dashed var(--rule)}
@@ -223,6 +223,135 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   }
   @media(hover:hover){.pool:not(:disabled):hover,.fcard:not(.lose):hover,.btn:hover{outline:2px solid var(--ink);outline-offset:1px}}
   @media(prefers-reduced-motion:no-preference){.pool,.fcard{transition:transform .1s,opacity .1s,box-shadow .1s}.pool:active{transform:translate(2px,3px);box-shadow:none}.bar i{transition:width .25s}.adv.on .in,.view.on .ct{animation:stamp .24s ease-out}@keyframes stamp{from{transform:scale(1.06) rotate(-2deg);opacity:.3}to{transform:none;opacity:1}}}
+  /* ---------- 賽程圖（首頁示意、開打前預覽、對戰中收合） ----------
+     整齊：每欄等高、每格 flex:1，上一輪兩格的中線自然對到下一輪那一格。
+     可辨識：越後面的輪次欄越寬、字越大（那裡垂直空間本來就多），空位用虛線不搶眼。 */
+  .bk{border:1.5px solid var(--ink);border-radius:10px;background:#fffcf6;overflow:auto;position:relative}
+  .bk-in{display:flex;padding:0 10px 10px;min-width:max-content}
+  .bk-col{display:flex;flex-direction:column;width:var(--cw)}
+  .bk-h{font-size:11px;font-weight:800;text-align:center;white-space:nowrap;padding:8px 0 6px;
+    position:sticky;top:0;z-index:2;background:#fffcf6;border-bottom:1px solid var(--rule);color:var(--muted)}
+  .bk-col.live .bk-h{color:var(--ink)}
+  .bk-body{flex:1;display:flex;flex-direction:column}
+  .bk-c{flex:1;display:flex;align-items:center;min-height:0;position:relative;padding-right:var(--gap,14px)}
+  .s{flex:1;font-size:var(--fs,11px);line-height:1.2;padding:var(--pad,4px 6px);border-radius:5px;
+    border:1px solid var(--rule);background:var(--paper);color:var(--muted);font-weight:700;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .s.empty{border-style:dashed;background:none;color:#a9a4b4}
+  .s.in{color:var(--ink);border-color:var(--ink);background:#fff}
+  .s.out{opacity:.5;text-decoration:line-through;text-decoration-color:var(--rule);font-weight:400}
+  .s.on{border:1.5px solid var(--ink);background:var(--lime);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+  .s.cup{border:1.5px solid var(--ink);background:var(--ink);color:var(--lime)}
+  /* 連接線：上半格往下、下半格往上，再往右接到下一輪那一格 */
+  .bk-c.lnk:before{content:"";position:absolute;right:0;top:50%;width:calc(var(--gap,14px)/2);height:1px;background:var(--rule)}
+  .bk-c.lnk:after{content:"";position:absolute;right:calc(var(--gap,14px)/2);width:calc(var(--gap,14px)/2);
+    border:0 solid var(--rule);border-right-width:1px}
+  .bk-c.lnk.up:after{top:50%;bottom:0;border-top-width:1px}
+  .bk-c.lnk.dn:after{top:0;bottom:50%;border-bottom-width:1px}
+  .bk-c.lnk.done:before,.bk-c.lnk.done:after{background:#8e7bc6;border-color:#8e7bc6}
+  /* 首頁示意圖：不放片名，只用格子說明「32 取 1」 */
+  .bk.schema .s{padding:2px 4px;min-height:9px}
+  .bk.schema .bk-c{padding-right:10px}
+  .bk.schema .bk-c.lnk:before{width:5px}.bk.schema .bk-c.lnk:after{right:5px;width:5px}
+
+  /* 開打前的賽程預覽 */
+  #vPreview{max-width:640px;margin:auto}
+  .pv-facts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+  .pv-facts span{font-size:12px;font-weight:800;border:1px solid var(--ink);border-radius:5px;padding:3px 8px;background:#fffcf6}
+  .pv-facts span.hi{background:var(--lime)}
+
+  /* 對戰中的賽程（預設收合） */
+  .lad{margin-top:16px;border-block:1px dashed var(--rule)}
+  .lad>summary{font-size:14px;font-weight:800}
+  .lad .bk{margin-bottom:14px;max-height:300px}
+  .bk-note{font-size:12px;color:var(--muted);margin:0 0 8px}
+  /* 選完之後：勝者格子彈一下 */
+  @media(prefers-reduced-motion:no-preference){
+    .s.pop{animation:slotpop .45s cubic-bezier(.2,1.5,.4,1)}
+    @keyframes slotpop{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.12)}100%{transform:none}}
+    .fcard .up{animation:stamp .24s ease-out}
+  }
+  .fcard .up{display:none;position:absolute;right:14px;top:12px;font-size:12px;font-weight:900;
+    border:1.5px solid var(--lime);border-radius:20px;padding:2px 9px;background:var(--ink);color:var(--lime)}
+  .fcard.pick .up{display:block}
+  @media(max-width:480px){.fcard .up{right:9px;top:8px;font-size:11px}}
+  /* ---------- 對戰：兩張海報並排，只留片名 ---------- */
+  .duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:8px;margin-bottom:4px}
+  .duel .vs{align-self:center;margin:0}
+  /* 桌機不要讓海報長到整個畫面：卡片上限 230px，置中 */
+  #vBattle .fcard{min-height:0;display:flex;flex-direction:column;justify-content:flex-start;
+    padding:12px;text-align:center;width:100%;max-width:230px;justify-self:center}
+  #vBattle .fcard:after{content:none}          /* 不要箭頭 */
+  #vBattle .fcard .m{display:none}             /* 不要上映時間 */
+  #vBattle .fcard.wc-on .m{display:block;margin:8px 0 0;font-size:11px}
+  #vBattle .fcard.wc-on .m .wc{margin:0}
+  #vBattle .fcard .t{font-size:clamp(16px,3.6vw,22px);margin-top:10px}
+  #vBattle .poster.ready-slot{position:static;transform:none;width:100%;aspect-ratio:2/3;
+    border:1px solid var(--ink);border-radius:6px;overflow:hidden;background:#efe9ff}
+  #vBattle .with-poster{padding:12px;min-height:0}
+  #vBattle .fcard .up{right:8px;top:8px}
+  @media(max-width:480px){#vBattle .fcard{padding:9px}#vBattle .with-poster{padding:9px}.duel{gap:5px}}
+
+  /* ---------- 上方的小賽程示意圖：一個點＝一場，共 n−1 點 ---------- */
+  .mini{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:12px 0 2px}
+  .mini .g{display:flex;align-items:center;gap:3px}
+  .mini .g:before{content:attr(data-r);font-size:10px;font-weight:800;color:var(--muted);margin-right:3px}
+  .mini b{width:9px;height:9px;border:1px solid var(--rule);border-radius:2px;background:var(--paper)}
+  .mini b.done{background:#8e7bc6;border-color:#6f5aa8}
+  .mini b.now{background:var(--lime);border:1.5px solid var(--ink);transform:scale(1.35)}
+  .mini .sep{color:var(--rule);font-size:11px}
+  /* ---------- 封面上的賽程縮圖：左右兩邊往中間收，中間是冠軍 ----------
+     純示意、不放片名；它只要讓人三秒內知道「這是淘汰賽」，不是教學圖。 */
+  .hero-bk{width:84%;margin-top:7%}          /* 場記板上半是黑白條紋，圖往下挪一點才不會壓到 */
+  .hero-bk svg{display:block;width:100%;height:auto}
+
+  /* 場次卡：把箭頭換成看得出來可以按的「開打」 */
+  .pool:after{content:none}
+  /* 「開打」跟著內容走，不用絕對定位 —— 有狀態備註的卡片才不會被蓋到 */
+  .pool .go-tag{display:block;width:max-content;margin:9px 0 0 auto;font-size:12px;font-weight:800;
+    border:1.5px solid var(--ink);border-radius:20px;padding:4px 12px;background:var(--lime)}
+  .pool{padding-right:16px}
+  /* ---------- 開打前換片：直接點賽程圖第一輪的片名 ---------- */
+  .swapwarn{font-size:12px;color:#8d302b;margin:0 0 10px}
+  /* ---------- 首頁分類：電影／電視並列，兩邊都直接看得到場次 ---------- */
+  #cats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  .cat{border:1.5px solid var(--ink);border-radius:14px;background:#fffcf6;box-shadow:3px 4px 0 var(--ink);
+    margin-bottom:0;overflow:hidden;min-width:0}
+  .cat>.hd{display:flex;align-items:center;gap:13px;width:100%;background:none;border:0;
+    padding:15px 16px;text-align:left;min-height:48px;cursor:default}
+  .cat>.hd{background:var(--lav);border-bottom:1.5px solid var(--ink)}
+  /* 收合時淺底深線、展開時深底萊姆線；兩種都要看得見（深底深線會變成一塊黑） */
+  .cat .ic{width:52px;height:40px;flex:none;border:2px solid var(--ink);border-radius:5px;background:#fffcf6;
+    display:grid;place-items:center}
+  .cat .ic{background:var(--ink)}
+  .cat .ic svg{width:84%;height:auto}
+  .cat .ttl{flex:1;min-width:0}
+  .cat .ttl b{display:block;font-size:20px;font-weight:900;letter-spacing:-.04em;line-height:1.2}
+  .cat .ttl span{font-size:12px;color:var(--muted)}
+  .cat .body{display:block;padding:13px 14px 3px}
+  .cat.soon{opacity:.72}
+  .cat.soon>.hd{cursor:default}
+  .soon-tag{font-size:11px;font-weight:800;border:1.5px solid var(--ink);border-radius:20px;
+    padding:3px 9px;background:#e8e6e3;white-space:nowrap}
+  /* 兩類並排之後每一欄只有半個版面寬，場次卡再排兩欄會把片名擠到換行 */
+  .cat .pools{margin-bottom:10px;grid-template-columns:1fr}
+  @media(max-width:680px){#cats{grid-template-columns:1fr;gap:12px}
+    .cat>.hd{padding:13px 13px;gap:11px}.cat .ic{width:46px;height:35px}.cat .ttl b{font-size:18px}}
+  /* 兩邊往中間的賽程圖：右半邊是鏡像，連接線在左、文字靠右 */
+  .bk-col.rt .s{text-align:right}
+  .bk-col.rt .bk-c{padding-right:0;padding-left:var(--gap,14px)}
+  .bk-col.rt .bk-c.lnk:before{right:auto;left:0}
+  .bk-col.rt .bk-c.lnk:after{right:auto;left:calc(var(--gap,14px)/2);border-right-width:0;border-left-width:1px}
+  /* 第一輪可以點著換片 */
+  /* 可點的那一輪列高有 44px，長片名就讓它折兩行，不要截斷 */
+  .s.tap{font:inherit;cursor:pointer;border-style:dashed;border-color:#9a93b5;
+    white-space:normal;line-height:1.15;display:flex;align-items:center;
+    min-height:44px;align-self:stretch}   /* 點擊目標不能小於 44 */
+  .s.tap:hover{background:var(--lime);border-color:var(--ink);border-style:solid}
+  .s.tap:active{transform:scale(.98)}
+  .s.tap:focus-visible{outline:3px solid #6745c6;outline-offset:2px}
+  .swap-hint{font-size:12px;color:var(--muted);margin:0 0 8px;display:flex;gap:6px;align-items:baseline}
+  .swap-hint b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -233,12 +362,12 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   <!-- ===== 1. 首頁／選類別 ===== -->
   <section class="view on" id="vHome">
     <div class="hero"><div>
-    <h1 id="evName">2026 年度電影 PK 賽</h1>
-    <p class="dim sm" id="homeSub">選一場就開打：兩部挑一部，一路打到冠軍。免登入，不留任何資料。</p>
-    </div><div class="art" aria-hidden="true"><div class="slate"><i>PK</i></div></div></div>
+    <h1 id="evName">2026 影視 PK</h1>
+    <p class="dim sm" id="homeSub">兩部挑一部，一路打到冠軍。免登入，不留任何資料。</p>
+    </div><div class="art" aria-hidden="true"><div class="slate"><div class="hero-bk" id="heroBk"></div></div></div></div>
     <h2 class="section-title">選擇場次</h2>
-    <div class="pools" id="pools"></div>
-    <p class="xs dim" id="homeOrder">排序：最多人看過的大亂鬥在最上面；想最快玩完選 8 強（7 次）。灰色標籤的場次片單還會換。</p>
+    <div id="cats"></div>
+    <p class="xs dim" id="homeOrder">最多人看過的那場排在最前面。想快點玩完，就選部數最少的那場。</p>
     <details class="feedback" id="feedback">
       <summary>建議調整片單</summary>
       <div class="fields" role="group" aria-label="建議調整片單">
@@ -256,18 +385,39 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   </section>
 
   <!-- ===== 3. 對戰（2. 開打前說明＝畫面上的一行字） ===== -->
+  <!-- ===== 2.5 開打前：先看這一場的完整賽程 ===== -->
+  <section class="view" id="vPreview">
+    <div class="bhead"><button class="x" id="pBack">← 換一場</button><span class="pn" id="pPool"></span></div>
+    <h2 class="section-title">這一場的賽程</h2>
+    <div class="pv-facts" id="pFacts"></div>
+    <p class="bk-note" id="pNote">第一輪的對陣已經排好（左右可滑動）。打完一輪就少一半，直到只剩一部。</p>
+    <p class="swap-hint" id="swapHint" hidden></p>
+    <div id="pBracket"></div>
+    <p class="swapwarn" id="swapWarn" hidden>換過片單的這一局不會計入參加者投票統計。</p>
+    <div style="height:14px"></div>
+    <button class="btn go" id="pGo">開打</button>
+    <div class="row2"><button class="btn" id="pShuffle">換個對陣</button><button class="btn" id="pBack2">換一場</button></div>
+  </section>
+
   <section class="view" id="vBattle">
     <div class="bhead">
       <button class="x" id="bQuit" aria-label="離開這場">✕ 離開</button>
       <span class="pn" id="bPool"></span>
       <span class="rd" id="bRound"></span>
     </div>
-    <div class="bar"><i id="bBar"></i></div>
+    <div class="mini" id="bMini" aria-hidden="true"></div>
     <p class="ask" id="bAsk">兩部選一部：你比較喜歡哪一部？</p>
-    <button class="fcard" id="cardA" data-side="0"><span class="poster" aria-hidden="true"></span><span class="t"></span><span class="m"></span></button>
-    <div class="vs">VS</div>
-    <button class="fcard" id="cardB" data-side="1"><span class="poster" aria-hidden="true"></span><span class="t"></span><span class="m"></span></button>
+    <div class="duel">
+      <button class="fcard" id="cardA" data-side="0"><span class="poster" aria-hidden="true"></span><span class="t"></span><span class="m"></span><span class="up" aria-hidden="true">晉級</span></button>
+      <div class="vs">VS</div>
+      <button class="fcard" id="cardB" data-side="1"><span class="poster" aria-hidden="true"></span><span class="t"></span><span class="m"></span><span class="up" aria-hidden="true">晉級</span></button>
+    </div>
     <button class="undo" id="bUndo" disabled>↶ 退回上一場</button>
+    <details class="lad" id="ladBox" open>
+      <summary id="ladSum">賽程</summary>
+      <p class="bk-note" id="ladNote"></p>
+      <div id="ladBracket"></div>
+    </details>
   </section>
 
   <!-- ===== 5. 冠軍 ===== -->
@@ -551,6 +701,118 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
   }
   function q(t) { return '《' + t + '》'; }
 
+  /** 外卡在畫面上的字樣。預設是「12 月新片」，但有些片是已經上映、官方票數還沒收錄，
+      那種片在自己的資料列寫 wildcard_label，就用它自己的字。 */
+  function wcLabel(e) { return (e && e.wildcard_label) || D.wildcard_label; }
+
+  /* ---------- 賽程圖 ----------
+     只用引擎已經公開的 order() 與 results() 重建每一輪的名單，<script id="pk-engine"> 一字不動。
+     版面整齊靠「每欄等高＋每格 flex:1」，所以上一輪兩格的中線一定對到下一輪那一格；
+     可辨識靠「越後面的輪次欄越寬、字越大」，而不是把所有字一起縮小。 */
+  function roundLabel(size) { return size === 1 ? '冠軍' : size === 2 ? '冠軍戰' : size + ' 強'; }
+
+  /** 回傳 [[第一輪 n 部], [第二輪 n/2 部或 null], ... , [冠軍或 null]] */
+  function roundsOf(g) {
+    var n = g.size, out = [g.order()], res = g.results();
+    for (var r = 1; n >> r >= 1; r++) {
+      var arr = [], prev = res[r - 1] || [], i;
+      for (i = 0; i < n >> r; i++) arr.push(prev[i] ? prev[i].winner : null);
+      out.push(arr);
+    }
+    return out;
+  }
+
+  /**
+   * 畫賽程圖。
+   * opts.cur     目前這一場 { round, match }（1 起算的 match），會把兩格標成「正在打」
+   * opts.schema  首頁示意圖：不放片名、格子壓到最小
+   * opts.height  圖的高度（px）
+   */
+  /**
+   * 畫賽程圖。預設是「兩邊往中間收、冠軍在正中間」的標準淘汰賽圖：
+   * 上半區在左邊往右打、下半區在右邊往左打，兩邊在中間的冠軍格會合。
+   * 這樣第一輪的列數只有一半，每一列就能給到夠大的高度（也才點得到）。
+   * opts.schema   首頁示意圖（不放片名、格子最小、單向）
+   * opts.cur      目前這一場 { round, match }
+   * opts.rowH     第一輪每一列的高度（px）
+   * opts.onSwap   傳了就讓第一輪的格子可以點（換片用），參數是該片在整輪中的索引
+   */
+  function bracketEl(rounds, opts) {
+    opts = opts || {};
+    var R = rounds.length - 1;                       // 冠軍那一輪的索引
+    var twoSided = !opts.schema && R >= 2;
+    var box = el('div', 'bk' + (opts.schema ? ' schema' : '') + (twoSided ? ' two' : ''));
+    var inner = el('div', 'bk-in');
+    if (opts.rowH) inner.style.height = (rounds[0].length / (twoSided ? 2 : 1)) * opts.rowH + 46 + 'px';
+    else if (opts.height) inner.style.height = opts.height + 'px';
+
+    // 要畫哪些欄：單向就是 0..R；兩邊式是 左 0..R-1、中間冠軍、右 R-1..0
+    var cols = [];
+    if (twoSided) {
+      for (var i = 0; i < R; i++) cols.push({ r: i, side: 'L' });
+      cols.push({ r: R, side: 'C' });
+      for (var k = R - 1; k >= 0; k--) cols.push({ r: k, side: 'R' });
+    } else {
+      for (var m = 0; m <= R; m++) cols.push({ r: m, side: 'L' });
+    }
+
+    cols.forEach(function (c) {
+      var r = c.r, arr = rounds[r], half = arr.length / 2;
+      var from = 0, list = arr;
+      if (twoSided && c.side !== 'C') {
+        from = c.side === 'R' ? half : 0;
+        list = arr.slice(from, from + half);
+      }
+      var live = opts.cur && opts.cur.round === r &&
+        (!twoSided || c.side === 'C' ||
+          ((opts.cur.match - 1) * 2 >= from && (opts.cur.match - 1) * 2 < from + half));
+      var col = el('div', 'bk-col' + (live ? ' live' : '') + (c.side === 'R' ? ' rt' : ''));
+      col.style.setProperty('--cw', (opts.schema ? 46 + r * 4 : 150 + r * 6) + 'px');
+      col.style.setProperty('--fs', (opts.schema ? 10 : 11 + r * 0.9).toFixed(1) + 'px');
+      col.style.setProperty('--pad', opts.schema ? '2px 4px' : (3 + r) + 'px ' + (6 + r) + 'px');
+      col.style.setProperty('--gap', (opts.schema ? 10 : 14) + 'px');
+      col.appendChild(el('div', 'bk-h', roundLabel(arr.length)));
+      var body = el('div', 'bk-body');
+      list.forEach(function (entry, i) {
+        var j = from + i;
+        var next = rounds[r + 1] ? rounds[r + 1][j >> 1] : undefined;
+        var link = r < R
+          ? ' lnk ' + (j % 2 ? 'dn' : 'up') + (next ? ' done' : '') : '';
+        var cell = el('div', 'bk-c' + link);
+        var cls = 's';
+        if (!entry) cls += ' empty';
+        else if (arr.length === 1) cls += ' cup';
+        else if (next && next !== entry) cls += ' out';   // 這一輪已經打完，而且沒晉級
+        else cls += ' in';
+        if (live && opts.cur && opts.cur.match - 1 === j >> 1) cls += ' on';
+        var swappable = opts.onSwap && r === 0 && entry;
+        var slot = el(swappable ? 'button' : 'div', cls + (swappable ? ' tap' : ''),
+          entry ? entry.title : '');
+        if (entry) slot.title = entry.title;
+        slot.dataset.pos = r + '-' + j;
+        if (swappable) {
+          slot.setAttribute('aria-label', '換掉《' + entry.title + '》');
+          slot.addEventListener('click', function () { opts.onSwap(entry, j); });
+        }
+        cell.appendChild(slot);
+        body.appendChild(cell);
+      });
+      col.appendChild(body);
+      inner.appendChild(col);
+    });
+    box.appendChild(inner);
+    return box;
+  }
+
+  /** 只捲動賽程圖本身，把指定格子移到中間（捲整頁會把畫面拉走） */
+  function centerSlot(box, slot) {
+    if (!box || !slot) return;
+    var b = box.getBoundingClientRect(), e = slot.getBoundingClientRect();
+    box.scrollTop += (e.top - b.top) - (b.height - e.height) / 2;
+    box.scrollLeft += (e.left - b.left) - (b.width - e.width) / 2;
+  }
+
+
   /* ---------- 資料讀不到 ---------- */
   if (!D || !Array.isArray(D.pools)) {
     var box = $('dataErr');
@@ -649,40 +911,247 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
   });
 
   /* ---------- 1. 首頁 ---------- */
+  /** 分類圖示：小尺寸畫賽程線會糊掉，所以用剪影（場記板／電視機） */
+  var CAT_ICON = {
+    film: [['path', 'M5 11h42v15H5z'], ['path', 'M5 11l6-7 7 7M19 11l6-7 7 7M33 11l6-7 7 7']],
+    series: [['path', 'M6 6h40v19H6z'], ['path', 'M18 25l-3 4M34 25l3 4']]
+  };
+  function catIcon(id, on) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 52 32');
+    svg.setAttribute('role', 'presentation');
+    (CAT_ICON[id] || CAT_ICON.film).forEach(function (p) {
+      var e = document.createElementNS(NS, p[0]);
+      e.setAttribute('d', p[1]);
+      e.setAttribute('fill', 'none');
+      e.setAttribute('stroke', on ? '#dcf682' : '#232039');
+      e.setAttribute('stroke-width', '2.4');
+      e.setAttribute('stroke-linejoin', 'round');
+      e.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(e);
+    });
+    return svg;
+  }
+
+  /** 首頁：電影與電視並列，兩邊的場次都直接看得到（不收合、沒有主從） */
   function renderHome() {
     $('brand').textContent = D.brand;
     $('evName').textContent = D.event_name;
-    var box = $('pools');
+    var cats = D.categories && D.categories.length
+      ? D.categories
+      : [{ id: 'film', display_name: '場次', tagline: '', status: 'ready' }];
+    var box = $('cats');
     box.textContent = '';
+    cats.forEach(function (cat) {
+      var pools = D.pools.filter(function (p) {
+        return p.visible !== false && (p.category || 'film') === cat.id;
+      });
+      var ready = pools.length > 0;
+      var wrap = el('div', 'cat on' + (ready ? '' : ' soon'));
+      wrap.dataset.cat = cat.id;
+      var hd = el('div', 'hd');          // 不再是按鈕：兩類一直都是展開的
+      var icbox = el('span', 'ic');
+      icbox.appendChild(catIcon(cat.id, true));
+      hd.appendChild(icbox);
+      var ttl = el('div', 'ttl');
+      ttl.appendChild(el('b', '', cat.display_name));
+      ttl.appendChild(el('span', '', ready
+        ? cat.tagline + '・' + pools.length + ' 場'
+        : (cat.tagline || '準備中')));
+      hd.appendChild(ttl);
+      if (!ready) hd.appendChild(el('span', 'soon-tag', '準備中'));
+      wrap.appendChild(hd);
+      var body = el('div', 'body');
+      if (ready) {
+        body.appendChild(poolList(pools));
+      } else {
+        // 還沒有場次的那一類：說清楚在準備什麼，不要留一塊空白
+        body.appendChild(el('p', 'sm dim', cat.soon_text
+          || '片單整理中。影集沒有票房數字可以排名次，所以開賽後的對陣會是隨機抽的。'));
+      }
+      wrap.appendChild(body);
+      box.appendChild(wrap);
+    });
+  }
+
+  function poolList(list) {
+    var box = el('div', 'pools');
     var first = true;
-    D.pools.forEach(function (pool) {
-      if (pool.visible === false) return;
+    list.forEach(function (pool) {
       var errs = PKEngine.validatePool(pool);
       var b = el('button', 'pool' + (first && !errs.length ? ' first' : ''));
       first = false;
+      // 卡片上只留「清楚的標題＋一句話」。規則（幾輪、選幾次、賽程長怎樣）在上面的「怎麼玩」講過了，
+      // 在每張卡再寫一次，對第一次來的人只是雜訊。status_note 是內部備註，不給玩家看。
       b.appendChild(el('div', 'nm', pool.display_name));
       var stub = el('span', 'sz');
       stub.appendChild(el('b', '', String(pool.size)));
-      stub.appendChild(document.createTextNode(' 強'));
+      stub.appendChild(document.createTextNode(' 部'));
       b.appendChild(stub);
-      b.appendChild(el('div', 'tg', pool.tagline + '・選 ' + (pool.size - 1) + ' 次'));
-      var nWc = (pool.entries || []).filter(function (e) { return e.wildcard; }).length;
-      if (nWc) b.appendChild(el('span', 'bd', '含 ' + D.wildcard_label + ' ' + nWc + ' 部'));
-      if (pool.status === 'placeholder') b.appendChild(el('span', 'bd ph', '佔位片單，之後會換'));
-      if (pool.status_note && pool.status !== 'placeholder') b.appendChild(el('span', 'bd ph', pool.status_note));
+      // 佔位場次的 tagline 寫的是給內部看的「佔位：之後會改成…」，玩家只需要知道片單還會換
+      if (pool.status === 'placeholder') b.appendChild(el('span', 'bd ph', '片單還會換'));
+      else b.appendChild(el('div', 'tg', pool.tagline));
+      if (!errs.length) b.appendChild(el('span', 'go-tag', '開打 →'));
       if (errs.length) {
         b.disabled = true;
         b.appendChild(el('div', 'xs', '片單檢查沒過，暫時不能玩：' + errs[0]));
       } else {
-        b.addEventListener('click', function () { start(pool, 'seeded'); });
+        b.addEventListener('click', function () { preview(pool, defaultMode(pool)); });
       }
       box.appendChild(b);
     });
+    return box;
   }
 
+  /* ---------- 2. 封面上的賽程縮圖（左右往中間收） ---------- */
+  function renderHeroBracket() {
+    var NS = 'http://www.w3.org/2000/svg', W = 300, H = 62, CX = W / 2;
+    var COLS = 2, GAP = 5, PAD = 4, CUP = 8, TOP = 4;     // 每邊 4 → 2，中間冠軍（塞進場記板只有約 90px 寬，線太多會糊掉）
+    var span = (CX - CUP - 4 - PAD) / COLS;                // 一欄佔多寬
+    var d = '';
+    for (var r = 0; r < COLS; r++) {
+      var n = TOP >> r, x0 = PAD + r * span, x1 = x0 + span - GAP;
+      for (var i = 0; i < n; i++) {
+        var y = (i + 0.5) * H / n;
+        d += 'M' + x0.toFixed(1) + ' ' + y.toFixed(1) + 'H' + x1.toFixed(1);
+        if (i % 2 === 0) {                                  // 這一對往中間接起來
+          var y2 = (i + 1.5) * H / n;
+          d += 'M' + x1.toFixed(1) + ' ' + y.toFixed(1) + 'V' + y2.toFixed(1);
+        }
+      }
+    }
+    d += 'M' + (PAD + COLS * span - GAP).toFixed(1) + ' ' + (H / 2) + 'H' + (CX - CUP - 2);
+
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('role', 'presentation');
+    ['', 'translate(' + W + ',0) scale(-1,1)'].forEach(function (tf) {   // 右邊是左邊的鏡像
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', '#dcf682');
+      p.setAttribute('stroke-width', '2.4');
+      p.setAttribute('stroke-linecap', 'round');
+      if (tf) p.setAttribute('transform', tf);
+      svg.appendChild(p);
+    });
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', CX); c.setAttribute('cy', H / 2); c.setAttribute('r', CUP);
+    c.setAttribute('fill', '#faf8f3'); c.setAttribute('stroke', '#dcf682'); c.setAttribute('stroke-width', '2.5');
+    svg.appendChild(c);
+    var box = $('heroBk');
+    box.textContent = '';
+    box.appendChild(svg);
+  }
+
+  /* ---------- 2.5 開打前：先看完整賽程 ---------- */
+  var preSel = null, preGame = null;   // 正在預覽、還沒開打的場次與對陣
+
+  /** 沒有票數可以排種子的場次（例如影集場）本來就該隨機對陣 */
+  function isRandomPool(pool) { return pool && pool.seed_basis === 'random'; }
+  function defaultMode(pool) { return isRandomPool(pool) ? 'shuffle' : 'seeded'; }
+
+  /** 這一場目前的片單（可能被換過）與還沒用到的候補片 */
+  var preEntries = null, preBench = null, preSwaps = 0;
+
+  function preview(pool, mode, keep) {
+    preSel = { pool: pool, mode: mode };
+    if (!keep) {
+      preEntries = (pool.entries || []).slice();
+      preBench = (pool.alternates || []).slice();
+      preSwaps = 0;
+    }
+    var working = workingPool(pool);
+    var g = PKEngine.create(working, { mode: mode });
+    g.swapped = preSwaps > 0;      // 換過片單的那一局不送統計（種子對應的片已經不是官方片單）
+    preGame = g;
+    $('pPool').textContent = pool.display_name +
+      (mode === 'shuffle' && !isRandomPool(pool) ? '・隨機對陣' : '');
+    var facts = $('pFacts');
+    facts.textContent = '';
+    [[String(pool.size) + ' 部', 1], [Math.round(Math.log(pool.size) / Math.LN2) + ' 輪', 0],
+     ['每場 2 選 1', 0], ['共選 ' + (pool.size - 1) + ' 次', 1]].forEach(function (x) {
+      facts.appendChild(el('span', x[1] ? 'hi' : '', x[0]));
+    });
+    $('pNote').textContent = isRandomPool(pool)
+      ? '這一場沒有票數可以排名次，所以對陣是隨機抽的，每次開打都不一樣（左右可滑動）。'
+      : (mode === 'shuffle'
+        ? '這是隨機對陣：第一輪誰碰誰是抽的（左右可滑動）。'
+        : '第一輪的對陣已經依官方票數排好：票數第 1 對最後 1 名，前兩名最快在冠軍戰才會碰面（左右可滑動）。');
+    $('pShuffle').textContent = isRandomPool(pool) ? '重抽對陣' : '換個對陣';
+    var box = $('pBracket');
+    box.textContent = '';
+    var canSwap = !!(preBench && preBench.length);
+    box.appendChild(bracketEl(roundsOf(g), {
+      rowH: canSwap ? 52 : 30,            // 要用手指點就不能低於 44；長片名折三行也要放得下
+      onSwap: canSwap ? swapAt : null
+    }));
+    renderSwap();
+    if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
+    show('vPreview');
+  }
+  /** 用目前的片單組一個臨時場次物件給引擎用（原本的 pool 物件不動） */
+  function workingPool(pool) {
+    var w = {};
+    Object.keys(pool).forEach(function (k) { w[k] = pool[k]; });
+    w.entries = preEntries;
+    return w;
+  }
+
+  /** 換片的提示與警語（換片本身是直接點賽程圖上的片名） */
+  function renderSwap() {
+    var hint = $('swapHint'), warn = $('swapWarn');
+    var n = preBench ? preBench.length : 0;
+    hint.textContent = '';
+    hint.hidden = !n && !preSwaps;
+    if (!hint.hidden) {
+      hint.appendChild(el('b', '', '沒看過的片？'));
+      hint.appendChild(document.createTextNode(
+        n ? '點虛線框的片名就換一部（還有 ' + n + ' 部候補；換下來的會回到候補）'
+          : '候補都用完了'));
+    }
+    warn.hidden = !preSwaps;
+  }
+
+  /** 換掉某一部片。第一個參數是「那一部片」本身（賽程圖的排序和片單陣列不同，不能用位置） */
+  function swapAt(entry, pos) {
+    if (!preBench.length) return;
+    var i = preEntries.indexOf(entry);
+    if (i < 0) return;
+    var out = preEntries[i];
+    var pick = preBench.splice(Math.floor(Math.random() * preBench.length), 1)[0];
+    var ne = {};
+    Object.keys(pick).forEach(function (k) { ne[k] = pick[k]; });
+    ne.seed = out.seed;            // 位置不動，只換片；種子序號維持 1..N 不重複
+    ne._swappedIn = true;
+    preEntries[i] = ne;
+    var back = {};
+    Object.keys(out).forEach(function (k) { if (k !== '_swappedIn') back[k] = out[k]; });
+    preBench.push(back);
+    preSwaps++;
+    preview(preSel.pool, preSel.mode, true);    // 重畫賽程（對陣會依新片單重算）
+    var again = $('pBracket').querySelector('[data-pos="0-' + (pos == null ? i : pos) + '"]');
+    if (again) { again.classList.add('pop'); if (again.focus) again.focus(); }
+  }
+
+  $('pGo').addEventListener('click', function () {
+    if (preSel) start(preSel.pool, preSel.mode, preGame);
+  });
+  $('pShuffle').addEventListener('click', function () {
+    if (!preSel) return;
+    if (isRandomPool(preSel.pool)) return preview(preSel.pool, 'shuffle');   // 重抽一次，不切回種子對陣
+    preview(preSel.pool, preSel.mode === 'shuffle' ? 'seeded' : 'shuffle');
+  });
+  function backToPools() { preSel = preGame = null; preEntries = preBench = null; preSwaps = 0; leaveToHome(); }
+  $('pBack').addEventListener('click', backToPools);
+  $('pBack2').addEventListener('click', backToPools);
+
   /* ---------- 3. 對戰 ---------- */
-  function start(pool, mode) {
-    game = PKEngine.create(pool, { mode: mode });
+  function start(pool, mode, prepared) {
+    // 預覽畫面已經建好同一場（對陣一模一樣），直接沿用，避免開打後對陣和剛剛看到的不同
+    game = prepared || PKEngine.create(pool, { mode: mode });
+    preSel = preGame = null;
     busy = false;
     $('bPool').textContent = pool.display_name + (mode === 'shuffle' ? '・隨機對陣' : '');
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
@@ -693,7 +1162,7 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
   function cardMeta(e) {
     var m = document.createDocumentFragment();
     if (e.wildcard) {
-      m.appendChild(el('span', 'wc', D.wildcard_label));
+      m.appendChild(el('span', 'wc', wcLabel(e)));
       m.appendChild(document.createTextNode(D.wildcard_tickets_text));
     } else {
       m.appendChild(document.createTextNode(e.release + ' 上映'));
@@ -745,20 +1214,21 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
   }
 
   function fillCard(btn, e) {
-    btn.className = 'fcard';
+    btn.className = 'fcard' + (e.wildcard ? ' wc-on' : '');   // 外卡標記要留（上映時間才是拿掉的那個）
     btn._entry = e;
     displayPoster(btn, e);
     btn.querySelector('.t').textContent = e.title;
     var m = btn.querySelector('.m');
     m.textContent = '';
-    m.appendChild(cardMeta(e));
+    if (e.wildcard) m.appendChild(el('span', 'wc', wcLabel(e)));   // 外卡一定要標；其餘資訊（上映日）卡上不印
+    else m.appendChild(cardMeta(e));
     btn.setAttribute('aria-label', '選' + q(e.title));
   }
 
   function renderBattle() {
     var c = game.current();
     $('bRound').textContent = c.roundName + ' ' + c.match + '／' + c.matchCount;
-    $('bBar').style.width = Math.round(game.picksCount() / game.totalMatches * 100) + '%';
+    renderMini();
     $('bAsk').textContent = game.picksCount() === 0
       ? '兩部選一部：你比較喜歡哪一部？一路選到冠軍。'
       : '兩部選一部：你比較喜歡哪一部？';
@@ -768,6 +1238,48 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
       game.survivors().slice(c.match * 2, c.match * 2 + 2).forEach(loadPoster);
     }
     $('bUndo').disabled = !game.canUndo();
+    renderLadder();
+  }
+
+  /* ---------- 對戰中的賽程：預設收合，點開才畫（不動首屏） ---------- */
+  function renderLadder() {
+    if (!game || game.done()) return;
+    var c = game.current(), left = game.totalMatches - game.picksCount();
+    $('ladSum').textContent = '賽程：' + c.roundName + ' ' + c.match + '／' + c.matchCount +
+      '・還剩 ' + left + ' 次選擇';
+    if (!$('ladBox').open) return;        // 收著就不用畫
+    $('ladNote').textContent = '畫掉的是已經出局的片；亮起來的那一組就是現在這一場。';
+    var box = $('ladBracket');
+    box.textContent = '';
+    var bk = bracketEl(roundsOf(game), {
+      cur: { round: c.round, match: c.match },
+      rowH: 30
+    });
+    box.appendChild(bk);
+    var on = bk.querySelectorAll('.s.on');
+    if (on.length) centerSlot(bk, on[on.length - 1]);
+  }
+  $('ladBox').addEventListener('toggle', function () { renderLadder(); });
+
+  /** 上方的小賽程示意圖：每一輪一組，一個點＝一場（總點數＝選擇次數），走到哪亮到哪 */
+  function renderMini() {
+    var box = $('bMini');
+    box.textContent = '';
+    if (!game || game.done()) return;
+    var c = game.current(), size = game.size, r = 0, before = 0;
+    for (var s2 = size; s2 >= 2; s2 = s2 >> 1, r++) {
+      if (r) box.appendChild(el('span', 'sep', '›'));
+      var g = el('div', 'g');
+      g.dataset.r = s2 === 2 ? '決' : String(s2);
+      for (var m = 0; m < s2 / 2; m++) {
+        var cls = '';
+        if (r < c.round || (r === c.round && m < c.match - 1)) cls = 'done';
+        else if (r === c.round && m === c.match - 1) cls = 'now';
+        g.appendChild(el('b', cls));
+      }
+      box.appendChild(g);
+      before += s2 / 2;
+    }
   }
 
   function choose(btn) {
@@ -789,6 +1301,7 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
         if (game && !game.done()) renderBattle();
         return;
       }
+      popWinner(g, entry);
       if (r.done) { busy = false; return showChampion(); }
       // 回合結束：busy 維持 true 直到晉級畫面關閉，期間卡片上掛的還是上一場的片，不能再被選
       if (r.roundEnded) return showAdvance();
@@ -796,6 +1309,18 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
       renderBattle();
     }, 160);
   }
+  /** 賽程圖開著的時候，把剛剛晉級的那一格補畫出來並彈一下 */
+  function popWinner(g, entry) {
+    if (g !== game || !$('ladBox').open) return;
+    var res = g.results(), r = res.length - 1;
+    var row = res[r] || [], i;
+    for (i = 0; i < row.length; i++) if (row[i].winner === entry) break;
+    renderLadder();
+    var box = $('ladBracket').querySelector('.bk');
+    var slot = box && box.querySelector('[data-pos="' + (r + 1) + '-' + i + '"]');
+    if (slot) { slot.classList.add('pop'); centerSlot(box, slot); }
+  }
+
   $('cardA').addEventListener('click', function () { choose($('cardA')); });
   $('cardB').addEventListener('click', function () { choose($('cardB')); });
   $('bUndo').addEventListener('click', function () {
@@ -855,7 +1380,9 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
   function resultInfo() {
     var ch = game.champion(), ru = game.runnerUp(), sf = game.semifinalLosers(), up = game.upsets();
     var stat;
-    if (up.comparable === 0) stat = '';
+    // 隨機對陣的場次沒有票數可比（資料裡填 0），不能說「你選了票數較多的那部」
+    if (isRandomPool(game.pool)) stat = '';
+    else if (up.comparable === 0) stat = '';
     else if (up.count === 0) stat = '每一場都選了官方票數較多的那部：你和大家的口味站同一邊。';
     else stat = '有 ' + up.count + ' 場你選了官方票數較少的那部（共 ' + up.comparable + ' 場可比較）。';
     return { pool: game.pool, mode: game.mode, champion: ch, runnerUp: ru, semis: sf, path: game.path(), upsets: up, stat: stat };
@@ -868,6 +1395,12 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
     box.textContent = '';
     function note() { box.appendChild(el('p', 'xs dim', '這是本測驗參加者的匿名投票，不是民調，不代表任何母體。')); }
     if (state.status === 'loading') { box.appendChild(el('p', 'sm dim', '正在讀取參加者投票結果…')); return; }
+    if (state.status === 'skipped') {
+      // 開打前換過片單：這一局的種子序號已經不對應官方片單，不送出也不顯示排名
+      box.appendChild(el('p', '', '你開打前換過片單，所以這一局不計入參加者投票，也不顯示這一場的投票結果。'));
+      box.appendChild(el('p', 'sm dim', '想看投票結果的話，用原本的片單再打一場就可以。'));
+      return;
+    }
     if (state.status === 'few') {
       box.appendChild(el('p', '', '這一場的參加者投票還不到 30 票，先不顯示，歡迎分享給朋友一起玩'));
       note();
@@ -908,6 +1441,8 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
     $('statsLive').hidden = false;
     if (votedGame === game) return;
     votedGame = game;
+    // 換過片單：種子序號對應的片已經不是官方片單，送出去會汙染統計
+    if (game.swapped) { renderStats({ status: 'skipped' }, R); return; }
     var seq = ++voteSeq, g = game;
     renderStats({ status: 'loading' }, R);
     var pending = PKVote.sendVote(D, R.pool, R.champion);
@@ -917,10 +1452,11 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
   function showChampion() {
     var R = resultInfo();
     showStats(R);
-    $('cPool').textContent = R.pool.display_name + '・' + R.pool.size + ' 強' + (R.mode === 'shuffle' ? '・隨機對陣' : '');
+    $('cPool').textContent = R.pool.display_name + '・' + R.pool.size + ' 強' +
+      (R.mode === 'shuffle' && !isRandomPool(R.pool) ? '・隨機對陣' : '');
     displayPoster($('cTitle').parentNode, R.champion);
     $('cTitle').textContent = q(R.champion.title);
-    $('cNote').textContent = R.champion.wildcard ? D.wildcard_label + '：選的時候' + D.wildcard_tickets_text : '';
+    $('cNote').textContent = R.champion.wildcard ? wcLabel(R.champion) + '：選的時候' + D.wildcard_tickets_text : '';
     var rows = $('cRows');
     rows.textContent = '';
     function addRow(k, v) { var r = el('div', 'r'); r.appendChild(el('span', 'k', k)); r.appendChild(el('span', '', v)); rows.appendChild(r); }
@@ -932,7 +1468,7 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
   }
   $('cToCard').addEventListener('click', function () { cardFmt = 'v'; setFmt(); show('vCard'); });
   $('cOther').addEventListener('click', leaveToHome);
-  $('cShuffle').addEventListener('click', function () { start(game.pool, 'shuffle'); });
+  $('cShuffle').addEventListener('click', function () { preview(game.pool, 'shuffle'); });
 
   /* ---------- 6. 結果卡（在手機上用畫布畫，不載入外部字型） ---------- */
   function wrapLines(ctx, text, maxW) {
@@ -1022,7 +1558,7 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
     label('我的年度冠軍', left + 12, badgeY + 6, tall ? 33 : 26, 800, ink);
     paragraph(q(R.champion.title), left, tall ? 413 : 255, width, 2,
       tall ? 104 : 56, 32, 900, ink);
-    if (R.champion.wildcard) label(D.wildcard_label + '・選的時候' + D.wildcard_tickets_text,
+    if (R.champion.wildcard) label(wcLabel(R.champion) + '・選的時候' + D.wildcard_tickets_text,
       left, titleBottom - 47, 26, 700, ink);
     perforation(titleBottom);
 
@@ -1171,9 +1707,10 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
     }));
     p('對陣用「種子排法」：官方累計票數第 1 名對最後 1 名、第 2 名對倒數第 2 名……，前兩名最快在冠軍戰才會碰面。' +
       '卡片上下位置每場隨機，不代表強弱。畫面上不顯示票數，你只憑自己的喜好選。');
-    h(D.wildcard_label + '是什麼');
-    p('12 月才上映、官方還沒公布票數的片。它們沒有票數可以排名，所以一律放在最後幾個種子，畫面上標「' +
-      D.wildcard_label + '」，不顯示任何票數。');
+    h('外卡是什麼');
+    p('官方還沒公布票數的片。多數是 12 月才上映，畫面上標「' + D.wildcard_label + '」；'
+      + '也有少數是已經上映、但還沒進到這一版官方統計的片，畫面上標「票數未公布」。'
+      + '這些片沒有票數可以排名，所以一律放在最後幾個種子，畫面上不顯示任何票數。');
     h('隱私');
     // 文字依 data/pools.js 的開關決定：開關關著就不能說有送資料，開著就不能說「不會傳到任何地方」。
     var items = ['不用登入，不收姓名、email，也不收任何個人資料。'];
@@ -1209,6 +1746,7 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
     else if (e.key === 'Backspace') { e.preventDefault(); $('bUndo').click(); }
   });
 
+  renderHeroBracket();
   renderHome();
   renderFooter();
 })();
