@@ -11,7 +11,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: https://image.tmdb.org; connect-src https://*.workers.dev; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
-<script src="data/pools.js"></script>
+<!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
+     沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
+<script src="data/pools.js?v=20261129b"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PKVote = (function () {
@@ -253,6 +255,15 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   .bk.schema .s{padding:2px 4px;min-height:9px}
   .bk.schema .bk-c{padding-right:10px}
   .bk.schema .bk-c.lnk:before{width:5px}.bk.schema .bk-c.lnk:after{right:5px;width:5px}
+  /* 預覽的示意模式：整張圖塞進容器寬度，中間只剩連接線，所以不要再橫向捲動 */
+  .bk.fit{overflow:visible}
+  .bk.fit .bk-in{min-width:0;padding-left:0;padding-right:0}
+  .bk.fit .bk-h{font-size:9px;letter-spacing:0;padding:6px 0 5px}
+  /* 欄位變窄之後長片名放不下：維持一行、超出用省略號（完整片名在 title 與對戰卡上看得到）。
+     本來試過限兩行的 -webkit-line-clamp，但第一輪的格子是 <button>，clamp 在上面不會確實裁切，
+     會有第三行露出框外，所以改回單行。 */
+  .bk.fit .s{overflow:hidden;line-height:1.25;display:flex;align-items:center}
+  .bk.fit .s .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   /* 開打前的賽程預覽 */
   #vPreview{max-width:640px;margin:auto}
@@ -741,7 +752,8 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
     opts = opts || {};
     var R = rounds.length - 1;                       // 冠軍那一輪的索引
     var twoSided = !opts.schema && R >= 2;
-    var box = el('div', 'bk' + (opts.schema ? ' schema' : '') + (twoSided ? ' two' : ''));
+    var box = el('div', 'bk' + (opts.schema ? ' schema' : '') + (twoSided ? ' two' : '')
+      + (opts.fit ? ' fit' : ''));
     var inner = el('div', 'bk-in');
     if (opts.rowH) inner.style.height = (rounds[0].length / (twoSided ? 2 : 1)) * opts.rowH + 46 + 'px';
     else if (opts.height) inner.style.height = opts.height + 'px';
@@ -767,11 +779,28 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
         (!twoSided || c.side === 'C' ||
           ((opts.cur.match - 1) * 2 >= from && (opts.cur.match - 1) * 2 < from + half));
       var col = el('div', 'bk-col' + (live ? ' live' : '') + (c.side === 'R' ? ' rt' : ''));
-      col.style.setProperty('--cw', (opts.schema ? 46 + r * 4 : 150 + r * 6) + 'px');
-      col.style.setProperty('--fs', (opts.schema ? 10 : 11 + r * 0.9).toFixed(1) + 'px');
-      col.style.setProperty('--pad', opts.schema ? '2px 4px' : (3 + r) + 'px ' + (6 + r) + 'px');
-      col.style.setProperty('--gap', (opts.schema ? 10 : 14) + 'px');
-      col.appendChild(el('div', 'bk-h', roundLabel(arr.length)));
+      var cw, fs, pad, gap;
+      if (opts.fit) {
+        // 預覽是示意圖：中間那幾輪只留連接線，省下來的寬度全給第一輪的片名，
+        // 這樣兩半邊在手機上也能一次看完，不用左右滑。
+        cw = r === 0 ? opts.fit.first : (c.side === 'C' ? opts.fit.cup : opts.fit.mid);
+        fs = r === 0 ? 11.5 : 10;
+        pad = r === 0 ? '4px 7px' : '2px 3px';
+        gap = r === 0 ? 10 : 6;
+      } else {
+        cw = opts.schema ? 46 + r * 4 : 150 + r * 6;
+        fs = opts.schema ? 10 : 11 + r * 0.9;
+        pad = opts.schema ? '2px 4px' : (3 + r) + 'px ' + (6 + r) + 'px';
+        gap = opts.schema ? 10 : 14;
+      }
+      col.style.setProperty('--cw', cw + 'px');
+      col.style.setProperty('--fs', Number(fs).toFixed(1) + 'px');
+      col.style.setProperty('--pad', pad);
+      col.style.setProperty('--gap', gap + 'px');
+      // 壓窄的欄位放不下「16 強」，只印數字；冠軍欄印獎盃符號
+      col.appendChild(el('div', 'bk-h', opts.fit && r > 0
+        ? (arr.length === 1 ? '\u265B' : String(arr.length))
+        : roundLabel(arr.length)));
       var body = el('div', 'bk-body');
       list.forEach(function (entry, i) {
         var j = from + i;
@@ -787,7 +816,9 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
         if (live && opts.cur && opts.cur.match - 1 === j >> 1) cls += ' on';
         var swappable = opts.onSwap && r === 0 && entry;
         var slot = el(swappable ? 'button' : 'div', cls + (swappable ? ' tap' : ''),
-          entry ? entry.title : '');
+          opts.fit ? null : (entry ? entry.title : ''));
+        // <button> 直接放文字時，省略號在部分瀏覽器不會出現，所以壓窄模式把片名包一層 span
+        if (opts.fit && entry) slot.appendChild(el('span', 'tx', entry.title));
         if (entry) slot.title = entry.title;
         slot.dataset.pos = r + '-' + j;
         if (swappable) {
@@ -1085,12 +1116,33 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
     var canSwap = !!(preBench && preBench.length);
     box.appendChild(bracketEl(roundsOf(g), {
       rowH: canSwap ? 52 : 30,            // 要用手指點就不能低於 44；長片名折三行也要放得下
-      onSwap: canSwap ? swapAt : null
+      onSwap: canSwap ? swapAt : null,
+      fit: fitCols(previewWidth(), Math.round(Math.log(pool.size) / Math.LN2))
     }));
     renderSwap();
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
     show('vPreview');
   }
+  /**
+   * 算出預覽賽程圖每一欄要多寬，讓整張圖剛好塞進容器、兩半邊同時看得到。
+   * 中間的輪次壓到只剩連接線，省下的寬度全給第一輪（那是唯一要讀片名、而且要能點的一欄）。
+   * w = 容器寬度，rounds = 這一場有幾輪（32 部是 5）
+   */
+  /** 預覽圖可以用的寬度。畫的時候 #vPreview 還是隱藏的（clientWidth 會是 0），
+      所以量一直看得到的 .wrap，再套用預覽頁本身的 640px 上限。 */
+  function previewWidth() {
+    var wrap = document.querySelector('.wrap');
+    var w = (wrap && wrap.clientWidth) || 343;
+    return Math.min(w, 640) - 4;
+  }
+
+  function fitCols(w, rounds) {
+    var MID = 24, CUP = 30;
+    var mids = Math.max(0, rounds - 2);          // 兩邊各有幾個被壓窄的欄
+    var first = Math.floor((w - CUP - mids * 2 * MID - 6) / 2);
+    return { first: Math.max(72, Math.min(240, first)), mid: MID, cup: CUP };
+  }
+
   /** 用目前的片單組一個臨時場次物件給引擎用（原本的 pool 物件不動） */
   function workingPool(pool) {
     var w = {};
