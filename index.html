@@ -248,6 +248,7 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   .bk-c.lnk:before{content:"";position:absolute;right:0;top:50%;width:calc(var(--gap,14px)/2);height:1px;background:var(--rule)}
   .bk-c.lnk:after{content:"";position:absolute;right:calc(var(--gap,14px)/2);width:calc(var(--gap,14px)/2);
     border:0 solid var(--rule);border-right-width:1px}
+  .bk-c.lnk.flat:after{content:none}      /* 只有一格，不需要往上或往下的那一段 */
   .bk-c.lnk.up:after{top:50%;bottom:0;border-top-width:1px}
   .bk-c.lnk.dn:after{top:0;bottom:50%;border-bottom-width:1px}
   .bk-c.lnk.done:before,.bk-c.lnk.done:after{background:#8e7bc6;border-color:#8e7bc6}
@@ -267,7 +268,10 @@ if (typeof module !== 'undefined') module.exports = PKVote;
 
   /* 開打前的賽程預覽 */
   #vPreview{max-width:640px;margin:auto}
-  .pv-facts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+  #vPreview .section-title{margin:14px 0 8px}
+  #vPreview .bk-note{margin:8px 0 6px}
+  #vPreview .btn{margin-bottom:8px}
+  .pv-facts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
   .pv-facts span{font-size:12px;font-weight:800;border:1px solid var(--ink);border-radius:5px;padding:3px 8px;background:#fffcf6}
   .pv-facts span.hi{background:var(--lime)}
 
@@ -363,6 +367,19 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   .s.tap:focus-visible{outline:3px solid #6745c6;outline-offset:2px}
   .swap-hint{font-size:12px;color:var(--muted);margin:0 0 8px;display:flex;gap:6px;align-items:baseline}
   .swap-hint b{color:var(--ink)}
+  /* ---------- 開打前換片的清單（賽程圖上的片名會被截斷，這裡放完整片名） ---------- */
+  .swapbox{margin-top:14px;border-block:1px dashed var(--rule)}
+  .swapbox>summary{font-size:14px;font-weight:800}
+  .swaplist{display:grid;gap:6px;margin-bottom:14px;max-height:340px;overflow:auto}
+  .swaprow{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 2px;
+    border-bottom:1px solid #e7e3ee}
+  .swaprow:last-child{border-bottom:0}
+  .swaprow .t2{flex:1;min-width:0;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+  .swaprow .t2 em{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--muted)}
+  .swaprow button{min-height:44px;padding:10px 16px;border:1.5px solid var(--ink);border-radius:9px;
+    background:var(--paper);font-weight:800;font-size:13px;white-space:nowrap}
+  .swaprow.changed button{background:var(--lime)}
+  .swapwarn{font-size:12px;color:#8d302b;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -401,13 +418,16 @@ if (typeof module !== 'undefined') module.exports = PKVote;
     <div class="bhead"><button class="x" id="pBack">← 換一場</button><span class="pn" id="pPool"></span></div>
     <h2 class="section-title">這一場的賽程</h2>
     <div class="pv-facts" id="pFacts"></div>
-    <p class="bk-note" id="pNote">第一輪的對陣已經排好（左右可滑動）。打完一輪就少一半，直到只剩一部。</p>
-    <p class="swap-hint" id="swapHint" hidden></p>
-    <div id="pBracket"></div>
-    <p class="swapwarn" id="swapWarn" hidden>換過片單的這一局不會計入參加者投票統計。</p>
-    <div style="height:14px"></div>
     <button class="btn go" id="pGo">開打</button>
     <div class="row2"><button class="btn" id="pShuffle">換個對陣</button><button class="btn" id="pBack2">換一場</button></div>
+    <p class="bk-note" id="pNote">第一輪的對陣已經排好。打完一輪就少一半，直到只剩一部。</p>
+    <div id="pBracket"></div>
+    <p class="swapwarn" id="swapWarn" hidden>換過片單的這一局不會計入參加者投票統計。</p>
+    <details class="swapbox" id="swapBox" hidden>
+      <summary id="swapSum">換掉沒看過的片</summary>
+      <p class="sm dim" id="swapHint"></p>
+      <div class="swaplist" id="swapList"></div>
+    </details>
   </section>
 
   <section class="view" id="vBattle">
@@ -805,8 +825,9 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
       list.forEach(function (entry, i) {
         var j = from + i;
         var next = rounds[r + 1] ? rounds[r + 1][j >> 1] : undefined;
+        var onlyOne = twoSided && list.length === 1;   // 決賽前那一欄，每邊只剩一格
         var link = r < R
-          ? ' lnk ' + (j % 2 ? 'dn' : 'up') + (next ? ' done' : '') : '';
+          ? ' lnk ' + (onlyOne ? 'flat' : (j % 2 ? 'dn' : 'up')) + (next ? ' done' : '') : '';
         var cell = el('div', 'bk-c' + link);
         var cls = 's';
         if (!entry) cls += ' empty';
@@ -1105,18 +1126,19 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
      ['每場 2 選 1', 0], ['共選 ' + (pool.size - 1) + ' 次', 1]].forEach(function (x) {
       facts.appendChild(el('span', x[1] ? 'hi' : '', x[0]));
     });
+    // 圖現在一眼看得完、不用左右滑了，說明也要短，不然會把賽程圖往下擠出第一個螢幕
     $('pNote').textContent = isRandomPool(pool)
-      ? '這一場沒有票數可以排名次，所以對陣是隨機抽的，每次開打都不一樣（左右可滑動）。'
+      ? '這一場沒有票數可以排名次，所以對陣每次都重抽。'
       : (mode === 'shuffle'
-        ? '這是隨機對陣：第一輪誰碰誰是抽的（左右可滑動）。'
-        : '第一輪的對陣已經依官方票數排好：票數第 1 對最後 1 名，前兩名最快在冠軍戰才會碰面（左右可滑動）。');
+        ? '隨機對陣：第一輪誰碰誰是抽的。'
+        : '依官方票數排好：第 1 名對最後 1 名，前兩名最快在冠軍戰碰頭。');
     $('pShuffle').textContent = isRandomPool(pool) ? '重抽對陣' : '換個對陣';
     var box = $('pBracket');
     box.textContent = '';
-    var canSwap = !!(preBench && preBench.length);
     box.appendChild(bracketEl(roundsOf(g), {
-      rowH: canSwap ? 52 : 30,            // 要用手指點就不能低於 44；長片名折三行也要放得下
-      onSwap: canSwap ? swapAt : null,
+      // 預覽圖是純示意：列高壓到整張圖一個螢幕看得完（兩邊式每一欄只放一半的部數）。
+      // 換片不在圖上點（那樣列高會被 44px 的點擊目標綁住），改用下面的清單。
+      rowH: Math.max(22, Math.min(52, Math.round(375 / (pool.size / 2)))),
       fit: fitCols(previewWidth(), Math.round(Math.log(pool.size) / Math.LN2))
     }));
     renderSwap();
@@ -1153,20 +1175,31 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
 
   /** 換片的提示與警語（換片本身是直接點賽程圖上的片名） */
   function renderSwap() {
-    var hint = $('swapHint'), warn = $('swapWarn');
+    var box = $('swapBox'), list = $('swapList'), warn = $('swapWarn');
     var n = preBench ? preBench.length : 0;
-    hint.textContent = '';
-    hint.hidden = !n && !preSwaps;
-    if (!hint.hidden) {
-      hint.appendChild(el('b', '', '沒看過的片？'));
-      hint.appendChild(document.createTextNode(
-        n ? '點虛線框的片名就換一部（還有 ' + n + ' 部候補；換下來的會回到候補）'
-          : '候補都用完了'));
-    }
     warn.hidden = !preSwaps;
+    box.hidden = !n && !preSwaps;
+    if (box.hidden) return;
+    $('swapSum').textContent = '換掉沒看過的片' + (preSwaps ? '（已換 ' + preSwaps + ' 部）' : '');
+    $('swapHint').textContent = n
+      ? '還有 ' + n + ' 部候補。換下來的片會回到候補，可以再換回來。'
+      : '候補都用完了。';
+    list.textContent = '';
+    preEntries.forEach(function (e) {
+      var row = el('div', 'swaprow' + (e._swappedIn ? ' changed' : ''));
+      var t = el('div', 't2', e.title);          // 這裡放完整片名：賽程圖上會被截斷，清單不會
+      t.appendChild(el('em', '', (e.wildcard ? wcLabel(e) : e.release + ' 上映')
+        + (e._swappedIn ? '・已換上' : '')));
+      row.appendChild(t);
+      var b = el('button', '', n ? '換掉' : '沒有候補了');
+      b.disabled = !n;
+      b.setAttribute('aria-label', '把《' + e.title + '》換成候補片');
+      b.addEventListener('click', function () { swapAt(e, preEntries.indexOf(e)); });
+      row.appendChild(b);
+      list.appendChild(row);
+    });
   }
 
-  /** 換掉某一部片。第一個參數是「那一部片」本身（賽程圖的排序和片單陣列不同，不能用位置） */
   function swapAt(entry, pos) {
     if (!preBench.length) return;
     var i = preEntries.indexOf(entry);
