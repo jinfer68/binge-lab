@@ -13,7 +13,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261130a"></script>
+<script src="data/pools.js?v=20261130c"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PKVote = (function () {
@@ -1188,7 +1188,7 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
     preEntries.forEach(function (e) {
       var row = el('div', 'swaprow' + (e._swappedIn ? ' changed' : ''));
       var t = el('div', 't2', e.title);          // 這裡放完整片名：賽程圖上會被截斷，清單不會
-      t.appendChild(el('em', '', (e.wildcard ? wcLabel(e) : e.release + ' 上映')
+      t.appendChild(el('em', '', (e.wildcard ? wcLabel(e) : subText(e))
         + (e._swappedIn ? '・已換上' : '')));
       row.appendChild(t);
       var b = el('button', '', n ? '換掉' : '沒有候補了');
@@ -1244,13 +1244,20 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
     show('vBattle');
   }
 
+  // 卡片與換片清單上的那一行小字。電影場印上映日；影集場沒有票房也常常查不到上線日，
+  // 所以資料檔可以用 meta_text 寫平台（例如「Netflix」）來代替。兩者都沒有就不印。
+  function subText(e) {
+    if (e.meta_text) return e.meta_text;
+    return e.release ? e.release + ' 上映' : '';
+  }
+
   function cardMeta(e) {
     var m = document.createDocumentFragment();
     if (e.wildcard) {
       m.appendChild(el('span', 'wc', wcLabel(e)));
       m.appendChild(document.createTextNode(D.wildcard_tickets_text));
     } else {
-      m.appendChild(document.createTextNode(e.release + ' 上映'));
+      m.appendChild(document.createTextNode(subText(e)));
     }
     return m;
   }

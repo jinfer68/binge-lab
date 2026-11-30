@@ -21,7 +21,7 @@ window.PK_DATA = {
  "vote_endpoint_note": "收票小程式網址（2026-11-28 填，沿用帳號現有子網域；原想用的 binge-lab 沒改，日後若在 Cloudflare 後台改名要一併更新，結尾要有斜線）。兩個開關都是 false 時，網頁完全不連線。",
  "wildcard_label": "12 月新片",
  "wildcard_tickets_text": "官方票數尚未公布",
- "scope_text": "只算 2026 年在台灣戲院上映的電影，不含串流與 Netflix。",
+ "scope_text": "電影場只算 2026 年在台灣戲院上映的電影；影集場是 2026 年在台灣串流平台看得到的影集。",
  "sources": {
   "tfai_opendata": {
    "name": "國家影視聽中心「全國電影票房統計資訊網」開放資料",
@@ -34,6 +34,12 @@ window.PK_DATA = {
    "url": "",
    "license": "待確認：戲院頁使用條款未讀（見分類提案第 6 節）",
    "used_for": "12 月外卡的上映日"
+  },
+  "series_manual": {
+   "name": "影集清單（助手整理，2026-11-27～29 收集）",
+   "url": "",
+   "license": "待核實：平台與上線日尚未逐部查證（見 series-pk/out/SUMMARY-zh.md）",
+   "used_for": "影集場的片名、台灣觀看平台"
   }
  },
  "categories": [
@@ -46,8 +52,8 @@ window.PK_DATA = {
   {
    "id": "series",
    "display_name": "影集版",
-   "tagline": "片單核實中",
-   "status": "soon"
+   "tagline": "2026 年在台灣可以看到的影集",
+   "status": "ready"
   }
  ],
  "pools": [
@@ -2335,6 +2341,158 @@ window.PK_DATA = {
      "source": "tfai_opendata"
     }
    ]
+  },
+  {
+   "id": "tw-drama-8",
+   "category": "series",
+   "display_name": "今年的台劇",
+   "name_candidates": [
+    "台劇自己挺",
+    "台劇 8 強"
+   ],
+   "size": 8,
+   "visible": true,
+   "status": "placeholder",
+   "status_note": "片單待核實：8 部都還沒逐部查證平台與上線日，上線前要定版",
+   "tagline": "Netflix 上的 8 部台劇，隨機對陣",
+   "description": "暫定片單：2026 年在 Netflix 上線的台劇 8 部。",
+   "seed_basis": "random",
+   "seed_basis_text": "影集沒有票房數字可以排名次，所以對陣是隨機抽的，每次開打都不一樣。",
+   "lineup_version": "draft-2026-11-27",
+   "lineup_version_date": "2026-11-30",
+   "data_cutoff": "2026-11-29",
+   "draft_key": "台劇 8",
+   "entries": [
+    {
+     "seed": 1,
+     "seed_label": "1",
+     "film_id": "f966b286ff1",
+     "poster": "/i2EAVbXMfLkDfjK7ZuPN6DQj7Ep.jpg",
+     "title": "何百芮的地獄戀曲",
+     "country": "台灣",
+     "release": "2026-01-04",
+     "meta_text": "Netflix、MyVideo",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "TMDB 影集 id 243691《何百芮的地獄毒白》第 2 季就叫《何百芮的地獄戀曲》，首播 2026-01-04；用的是該季的海報",
+     "source": "series_manual",
+     "poster_for": "何百芮的地獄戀曲"
+    },
+    {
+     "seed": 2,
+     "seed_label": "2",
+     "film_id": "ffa36b650cd",
+     "poster": "/bEUIoWHzkcxkrIEAqDZtVSKCuyS.jpg",
+     "title": "百萬人推理",
+     "country": "台灣",
+     "release": "2026-02-01",
+     "meta_text": "Netflix",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "",
+     "source": "series_manual",
+     "poster_for": "百萬人推理"
+    },
+    {
+     "seed": 3,
+     "seed_label": "3",
+     "film_id": "f63bf1dc158",
+     "poster": "/9U2RDUFx2WA4bIC2gGkVbrb9E0c.jpg",
+     "title": "乩身",
+     "country": "台灣",
+     "release": "2026-04-02",
+     "meta_text": "Netflix",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "",
+     "source": "series_manual",
+     "poster_for": "乩身"
+    },
+    {
+     "seed": 4,
+     "seed_label": "4",
+     "film_id": "f11c99ce16b",
+     "poster": "/aatKnanzNiI0qyRf1yuAyGQ4tKg.jpg",
+     "title": "急診室的奇蹟",
+     "country": "台灣",
+     "release": "2026-11-12",
+     "meta_text": "Netflix",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "",
+     "source": "series_manual",
+     "poster_for": "急診室的奇蹟"
+    },
+    {
+     "seed": 5,
+     "seed_label": "5",
+     "film_id": "f8f5ba50025",
+     "poster": "/7Whldq4LoCF264CbTVYZTpAOvmO.jpg",
+     "title": "沉默的審判",
+     "country": "台灣",
+     "release": "",
+     "meta_text": "Netflix",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "TMDB 影集 id 290485《沉默的審判》，台灣、單季、尚未標首播日；片名完全吻合，人工核對後採用",
+     "source": "series_manual",
+     "poster_for": "沉默的審判"
+    },
+    {
+     "seed": 6,
+     "seed_label": "6",
+     "film_id": "fb495427323",
+     "poster": "/mZ0rPTMe9XfrWRUAeoJzr62cyIa.jpg",
+     "title": "黑白清道夫",
+     "country": "台灣",
+     "release": "",
+     "meta_text": "Netflix",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "上線日待核實",
+     "source": "series_manual",
+     "poster_for": "黑白清道夫"
+    },
+    {
+     "seed": 7,
+     "seed_label": "7",
+     "film_id": "fa8eaa740d4",
+     "poster": "/pbLhglL1Mn4ooioGXD58MJKOgXA.jpg",
+     "title": "聰明鎮",
+     "country": "台灣",
+     "release": "",
+     "meta_text": "Netflix",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "上線日待核實",
+     "source": "series_manual",
+     "poster_for": "聰明鎮"
+    },
+    {
+     "seed": 8,
+     "seed_label": "8",
+     "film_id": "f2dfca9969a",
+     "poster": "/yeQpLBIXgSyobIGR5CbMOfnNJGR.jpg",
+     "title": "欠妳的那場婚禮",
+     "country": "台灣",
+     "release": "",
+     "meta_text": "Netflix、公視+",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "上線日待核實",
+     "source": "series_manual",
+     "poster_for": "欠妳的那場婚禮"
+    }
+   ],
+   "alternates": []
   }
  ]
 };
